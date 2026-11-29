@@ -135,6 +135,17 @@ function MarketTop({ cta = true }) {
     }
   };
 
+  const navSection = (id, label) => {
+    if (landing) {
+      return <a key={id} href={`#${id}`} onClick={goHash(id)}>{label}</a>;
+    }
+    return (
+      <Link key={id} to={`${home}#${id}`} onClick={() => setMenuOpen(false)}>
+        {label}
+      </Link>
+    );
+  };
+
   return (
     <header className="topbar market-top">
       <Link className="brand" to={home} aria-label="SpotStrat" onClick={() => setMenuOpen(false)}><BrandLogo height={39} /></Link>
@@ -149,22 +160,13 @@ function MarketTop({ cta = true }) {
         {menuOpen ? t('navClose') : t('navOpen')}
       </button>
       <nav id="market-nav" className={`menu market-menu ${menuOpen ? 'is-open' : ''}`}>
-        {landing ? (
-          <>
-            <a href="#como" onClick={goHash('como')}>{t('howNav')}</a>
-            <a href="#estrategias" onClick={goHash('estrategias')}>{t('navStrategies')}</a>
-            <a href="#depoimentos" onClick={goHash('depoimentos')}>{t('navTestimonials')}</a>
-            <a href="#seguranca" onClick={goHash('seguranca')}>{t('navSecurity')}</a>
-            <a href="#faq" onClick={goHash('faq')}>{t('navFaq')}</a>
-            <Link to={wikiTo} aria-current={pathActive(pathname, wikiTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navWiki')}</Link>
-            <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
-          </>
-        ) : (
-          <>
-            <Link to={wikiTo} aria-current={pathActive(pathname, wikiTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navWiki')}</Link>
-            <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
-          </>
-        )}
+        {navSection('como', t('howNav'))}
+        {navSection('estrategias', t('navStrategies'))}
+        {navSection('depoimentos', t('navTestimonials'))}
+        {navSection('seguranca', t('navSecurity'))}
+        {navSection('faq', t('navFaq'))}
+        <Link to={wikiTo} aria-current={pathActive(pathname, wikiTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navWiki')}</Link>
+        <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
         <Link to={loginTo} aria-current={pathActive(pathname, loginTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('enter')}</Link>
         {cta && (
           <Link
