@@ -30,7 +30,8 @@ import BrandLogo from './components/BrandLogo';
 import HelpWidget from './components/HelpWidget';
 import Seo from './components/Seo';
 import LabPage from './components/Lab';
-import LaunchCountdown, { useCanBuySales } from './components/LaunchCountdown';
+import { useCanBuySales } from './components/LaunchCountdown';
+import UserTestimonials from './components/UserTestimonials';
 import Faq from './components/Faq';
 import { ConfirmProvider, useConfirm } from './confirm';
 import LaunchPrice from './components/LaunchPrice';
@@ -134,7 +135,10 @@ function useLang() {
   const { lng } = useParams();
   const { i18n: inst } = useTranslation();
   useLayoutEffect(() => {
-    if (LOCALES.some((l) => l.id === lng) && inst.language !== lng) inst.changeLanguage(lng);
+    if (LOCALES.some((l) => l.id === lng) && inst.language !== lng) {
+      setLocaleCookie(lng);
+      inst.changeLanguage(lng);
+    }
   }, [lng, inst]);
   return lng;
 }
@@ -509,7 +513,7 @@ function Landing() {
       <Hero />
       <LandingJourney examples={[t('journeyEx1'), t('journeyEx2'), t('journeyEx3')]} />
       <section className="proof-band">
-        <LaunchCountdown />
+        <UserTestimonials />
         <ShieldNote />
         <div className="proof-grid">
           <div className="proof-copy">

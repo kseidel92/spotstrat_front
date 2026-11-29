@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import { testimonialsByLocale } from './i18n/testimonialsCopy.js';
 
 export const LOCALES = [
   { id: 'pt-BR', flag: '🇧🇷', label: 'PT' },
@@ -284,6 +285,7 @@ const ptBR = {
   scratchReviewNote: 'Você poderá pausar, ajustar ou criar outra a qualquer momento no Simulador.',
   scratchPromptLead: 'Crie uma estratégia de compra em spot para o simulador SpotStrat.',
   scratchPromptTail: 'Complete indicadores, timeframe e regras que faltarem com defaults seguros. Explique as premissas.',
+  scratchPromptExitLine: 'Saída: Stop {{stop}}% e alvo {{target}}% a partir da entrada.',
   labNav: 'Laboratório de IA',
   infoNav: 'Ajuda',
   needMore: 'Só mais um detalhe para fechar',
@@ -639,6 +641,8 @@ const ptBR = {
   guideBriefExitAi: 'Stop {{stop}}% e alvo {{target}}% calculados pela IA a partir do gatilho e do tipo de setup.',
   guideBriefTimingNow: 'Compra no próprio gatilho, sem esperar confirmação extra.',
   guideBriefTimingConfirm: 'espera confirmação depois do sinal antes de comprar',
+  guideBriefListConfirm: 'Lista: {{detail}}',
+  guideBriefListNow: 'Lista: não grava preço. A compra acontece no próprio gatilho.',
   guideKind_pressure: 'pressão / fluxo',
   guideKind_recovery: 'recuperação após queda',
   guideKind_indicators: 'indicadores',
@@ -919,7 +923,7 @@ const ptBR = {
   faq3a: 'Sim. Cancele quando quiser. Os dias já usados são cobrados pelo valor mensal cheio; devolvemos o que sobrar do valor pago.',
   cancelTitle: 'Cancelamento',
   cancelAnytime: 'Cancele quando quiser.',
-  payBeforeLaunch: 'Assinatura paga e produção só após 3 de dezembro de 2026. Criar conta, simular e testar com IA já está liberado.',
+  payBeforeLaunch: 'Assinatura e produção estão disponíveis. Crie conta grátis, simule com IA e assine quando quiser levar adiante.',
   launchTrialNote: 'Criar conta e usar o simulador já funciona. O pagamento da assinatura abre na data acima.',
   launchTrialNoteOpen: 'Criar conta, o simulador e a assinatura já estão disponíveis.',
   themeDark: 'Ativar modo escuro',
@@ -1186,6 +1190,7 @@ const en = {
   scratchReviewNote: 'You can pause, tweak, or create another anytime in the Simulator.',
   scratchPromptLead: 'Create a spot buy strategy for the SpotStrat simulator.',
   scratchPromptTail: 'Fill missing indicators, timeframe and rules with safe defaults. Explain assumptions.',
+  scratchPromptExitLine: 'Exit: {{stop}}% stop and {{target}}% target from entry.',
   emptyStrategies: 'No strategies yet',
   emptyStrategiesB: 'Follow the assistant above or restore a ready strategy.',
   sayT: 'Build your strategy with AI.',
@@ -1561,6 +1566,8 @@ const en = {
   guideBriefExitAi: '{{stop}}% stop and {{target}}% target calculated by AI from the trigger and setup type.',
   guideBriefTimingNow: 'Buys on the trigger itself, without waiting for extra confirmation.',
   guideBriefTimingConfirm: 'waits for confirmation after the signal before buying',
+  guideBriefListConfirm: 'Lista: {{detail}}',
+  guideBriefListNow: 'Lista: does not record a price. The buy happens on the trigger itself.',
   guideKind_pressure: 'pressure / flow',
   guideKind_recovery: 'recovery after drop',
   guideKind_indicators: 'indicators',
@@ -1841,7 +1848,7 @@ const en = {
   faq3a: 'Yes. Cancel anytime. Days already used are charged at the full monthly price; we return what is left of what you paid.',
   cancelTitle: 'Cancellation',
   cancelAnytime: 'Cancel anytime.',
-  payBeforeLaunch: 'Paid plans and production unlock after 3 December 2026. Create an account, simulate and test with AI today.',
+  payBeforeLaunch: 'Plans and production are available. Create a free account, simulate with AI, and subscribe when you are ready.',
   launchTrialNote: 'You can sign up and use the simulator now. Subscription payment opens on the date above.',
   launchTrialNoteOpen: 'Sign-up, the simulator, and subscriptions are already available.',
   themeDark: 'Switch to dark mode',
@@ -2386,7 +2393,7 @@ const es = {
   faq3a: 'Sí. Cancela cuando quieras.',
   cancelTitle: 'Cancelación',
   cancelAnytime: 'Cancela cuando quieras.',
-  payBeforeLaunch: 'Las compras se liberan en el lanzamiento el 3 de diciembre de 2026.',
+  payBeforeLaunch: 'Los planes y la producción ya están disponibles. Crea cuenta, simula con IA y paga cuando quieras avanzar.',
   cancelHome: 'Cancela cuando quieras.',
   cancelPolicy: 'Cancela cuando quieras.',
   cancelCta: 'Solicitar cancelación',
@@ -2869,7 +2876,7 @@ const fr = {
   faq3a: 'Oui. Résiliez quand vous voulez.',
   cancelTitle: 'Résiliation',
   cancelAnytime: 'Résiliez quand vous voulez.',
-  payBeforeLaunch: 'Les achats ouvrent au lancement le 3 décembre 2026.',
+  payBeforeLaunch: 'Abonnements et production sont disponibles. Créez un compte, simulez avec l’IA, puis abonnez-vous quand vous voulez.',
   cancelHome: 'Résiliez quand vous voulez.',
   cancelPolicy: 'Résiliez quand vous voulez.',
   cancelCta: 'Demander la résiliation',
@@ -3343,7 +3350,7 @@ const de = {
   faq3a: 'Ja. Jederzeit kündbar.',
   cancelTitle: 'Kündigung',
   cancelAnytime: 'Jederzeit kündbar.',
-  payBeforeLaunch: 'Käufe starten beim Launch am 3. Dezember 2026.',
+  payBeforeLaunch: 'Pläne und Produktion sind verfügbar. Kostenlos registrieren, mit KI simulieren, abonnieren wenn es passt.',
   cancelHome: 'Jederzeit kündbar.',
   cancelPolicy: 'Jederzeit kündbar.',
   cancelCta: 'Kündigung beantragen',
@@ -3817,7 +3824,7 @@ const ja = {
   faq3a: 'はい。いつでも解約できます。使った日数は月額の定価で計算し、支払額の残りを返します。',
   cancelTitle: '解約',
   cancelAnytime: 'いつでも解約できます。',
-  payBeforeLaunch: '購入は2026年12月3日のローンチから開放されます。',
+  payBeforeLaunch: 'プランと本番運用は利用可能です。無料登録してAIでシミュレーションし、準備ができたら契約できます。',
   cancelHome: 'いつでも解約できます。',
   cancelPolicy: 'いつでも解約できます。',
   cancelCta: '解約を申請する',
@@ -3852,7 +3859,22 @@ const ja = {
   agree: '口座を作ると、{terms}と{privacy}に同意したことになります。',
 };
 
+Object.assign(ptBR, testimonialsByLocale['pt-BR']);
+Object.assign(en, testimonialsByLocale.en);
+Object.assign(es, testimonialsByLocale.es);
+Object.assign(fr, testimonialsByLocale.fr);
+Object.assign(de, testimonialsByLocale.de);
+Object.assign(ja, testimonialsByLocale.ja);
+
+function localeFromPath() {
+  if (typeof window === 'undefined') return null;
+  const part = window.location.pathname.split('/').filter(Boolean)[0];
+  return LOCALES.some((l) => l.id === part) ? part : null;
+}
+
 export function detectLocale() {
+  const fromPath = localeFromPath();
+  if (fromPath) return fromPath;
   const saved = document.cookie.split('; ').find((row) => row.startsWith('lng='));
   if (saved) {
     const value = decodeURIComponent(saved.split('=')[1]);
@@ -3881,7 +3903,7 @@ i18n.use(initReactI18next).init({
     de: pack(de),
     ja: pack(ja),
   },
-  lng: detectLocale(),
+  lng: typeof window !== 'undefined' ? detectLocale() : 'en',
   fallbackLng: 'en',
   interpolation: { escapeValue: false },
 });
