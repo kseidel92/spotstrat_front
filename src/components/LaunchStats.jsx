@@ -4,7 +4,6 @@ import styles from './LaunchStats.module.css';
 const ITEMS = [
   ['statsAccountsN', 'statsAccountsL'],
   ['statsStrategiesN', 'statsStrategiesL'],
-  ['statsTestsN', 'statsTestsL'],
   ['statsTimeN', 'statsTimeL'],
 ];
 
