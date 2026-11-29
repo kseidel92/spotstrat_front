@@ -84,20 +84,41 @@
   font-size: 0.95rem;
 }
 
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 28px 0 0;
+.example {
+  margin-top: 28px;
+  padding: 22px 22px 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  border-radius: var(--radius);
+  background:
+    radial-gradient(520px 160px at 0% 0%, var(--accent-soft), transparent 62%),
+    var(--bg-elevated);
+  box-shadow: var(--shadow-soft);
 }
 
-.chip {
-  padding: 8px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
+.exampleKicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.example h3 {
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.example p {
+  margin: 0;
+  max-width: 68ch;
   color: var(--text-soft);
-  font-size: 0.88rem;
-  background: var(--bg-elevated);
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .cta { margin-top: 32px; }

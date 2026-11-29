@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { trackSignupClick } from '../lib/analytics';
 import styles from './Hero.module.css';
 import img1 from './img_1.jpg';
 import img3 from './img_3.jpg';
@@ -23,6 +24,14 @@ function Title({ text, accent }) {
   );
 }
 
+function scrollToComo(event) {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const node = document.getElementById('como');
+  if (!node) return;
+  event.preventDefault();
+  node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+
 export default function Hero() {
   const { t } = useTranslation();
   const { lng } = useParams();
@@ -40,8 +49,23 @@ export default function Hero() {
           </h1>
           <p className={styles.subtitle}>{t('lede')}</p>
           <div className={styles.actions}>
-            <Link className={styles.cta} to={`/${lng}/register`} aria-label={t('freeCta')}>{t('freeCta')}</Link>
+            <Link
+              className={styles.cta}
+              to={`/${lng}/register`}
+              aria-label={t('freeCta')}
+              data-cta="signup"
+              data-cta-placement="hero"
+              onClick={() => trackSignupClick('hero')}
+            >
+              {t('freeCta')}
+            </Link>
+            <a className={styles.secondary} href="#como" onClick={scrollToComo}>
+              {t('heroSecondaryCta')}
+            </a>
           </div>
+          <p className={styles.note}>{t('heroCtaNote')}</p>
+          <p className={styles.proof}>{t('heroProof')}</p>
+          <p className={styles.launch}>{t('heroLaunch')}</p>
           <ol className={styles.rail}>
             <li><span>1</span>{t('stepCreateT')}</li>
             <li><span>2</span>{t('stepSimT')}</li>

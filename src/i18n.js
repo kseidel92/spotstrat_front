@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { testimonialsByLocale } from './i18n/testimonialsCopy.js';
+import { landingByLocale } from './i18n/landingCopy.js';
 
 export const LOCALES = [
   { id: 'pt-BR', flag: '🇧🇷', label: 'PT' },
@@ -3859,12 +3860,13 @@ const ja = {
   agree: '口座を作ると、{terms}と{privacy}に同意したことになります。',
 };
 
-Object.assign(ptBR, testimonialsByLocale['pt-BR']);
-Object.assign(en, testimonialsByLocale.en);
-Object.assign(es, testimonialsByLocale.es);
-Object.assign(fr, testimonialsByLocale.fr);
-Object.assign(de, testimonialsByLocale.de);
-Object.assign(ja, testimonialsByLocale.ja);
+Object.assign(ptBR, testimonialsByLocale['pt-BR'], landingByLocale['pt-BR']);
+Object.assign(en, testimonialsByLocale.en, landingByLocale.en);
+Object.assign(es, testimonialsByLocale.es, landingByLocale.es);
+Object.assign(esMX, landingByLocale.es);
+Object.assign(fr, testimonialsByLocale.fr, landingByLocale.fr);
+Object.assign(de, testimonialsByLocale.de, landingByLocale.de);
+Object.assign(ja, testimonialsByLocale.ja, landingByLocale.ja);
 
 function localeFromPath() {
   if (typeof window === 'undefined') return null;

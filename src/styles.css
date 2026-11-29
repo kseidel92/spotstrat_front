@@ -970,6 +970,15 @@ body:has(.landing) { background: var(--bg); }
   flex-wrap: nowrap;
   gap: 2px;
 }
+@media (max-width: 1240px) and (min-width: 901px) {
+  .landing .topbar .menu a {
+    padding: 7px 8px;
+    font-size: 0.82rem;
+  }
+  .landing .topbar .menu a.solid {
+    padding: 7px 12px;
+  }
+}
 .landing .topbar .menu a {
   text-decoration: none;
   color: var(--text-soft);
@@ -2101,15 +2110,39 @@ body:has(.landing) { background: var(--bg); }
 .production ol { padding-left: 18px; }
 .production ol li { margin: 6px 0; }
 
-.landing .shield {
+.landing .shield-band {
   width: 100%;
   max-width: none;
+  margin: 0;
+  padding: 56px max(var(--gutter), calc((100% - var(--page)) / 2));
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.landing .shield {
+  width: 100%;
+  max-width: var(--page);
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 16px;
-  align-items: center;
+  align-items: start;
+}
+.landing .shield .honesty {
+  margin: 16px 0 0;
+  padding: 0 0 0 18px;
+}
+.landing .shield-line {
+  margin: 16px 0 0;
+  max-width: 62ch;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 550;
 }
 .shield-mark {
   width: 52px;
@@ -2251,6 +2284,26 @@ body:has(.landing) { background: var(--bg); }
   background: var(--bg);
   color: var(--text-muted);
 }
+.landing footer.site .risk-banner {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  font-weight: 550;
+}
+.landing footer.site .foot-support-label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 .landing footer.site .brand img { height: 32px; }
 .landing footer.site .tag {
   margin: 12px 0 0;
@@ -2323,6 +2376,15 @@ body:has(.landing) { background: var(--bg); }
 .auth-alt a { color: var(--text-muted); text-decoration: none; }
 .auth-alt a:hover { color: var(--accent-bright); }
 .auth-page h2 { font-size: 28px; line-height: 1.15; }
+
+.landing #como,
+.landing #estrategias,
+.landing #depoimentos,
+.landing #seguranca,
+.landing #faq,
+.landing #para-quem {
+  scroll-margin-top: 84px;
+}
 
 @media (max-width: 900px) {
   .landing .shield { grid-template-columns: 1fr; }

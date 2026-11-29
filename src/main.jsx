@@ -25,6 +25,11 @@ import authPanel from './components/img_3.jpg';
 import Hero from './components/Hero';
 import { presetLabel } from './presetNames';
 import LandingJourney from './components/LandingJourney';
+import LaunchStats from './components/LaunchStats';
+import ReadyStrategies from './components/ReadyStrategies';
+import ForWho from './components/ForWho';
+import RegisterCta from './components/RegisterCta';
+import { initAnalytics, trackSignupClick } from './lib/analytics';
 import ThemeToggle from './components/ThemeToggle';
 import BrandLogo from './components/BrandLogo';
 import HelpWidget from './components/HelpWidget';
@@ -39,7 +44,6 @@ import BootSplash from './components/BootSplash';
 import { IconDiscord, IconInstagram } from './components/SocialIcons';
 import { formatLocaleDateTime, formatPaperMoney } from './lib/localeFormat';
 import GoogleButton, { resolveGoogleClientId } from './components/GoogleButton';
-import Badge from './components/Badge';
 import ScratchWizard from './components/ScratchWizard';
 import ReportsPage from './components/ReportsPage';
 import GuideFlow from './components/GuideFlow';
@@ -54,6 +58,7 @@ import deskShot from './components/img_6.jpg';
 import tradesShot from './components/img_trades.png';
 
 initTheme();
+initAnalytics();
 
 function lngOf(pathname) {
   const part = pathname.split('/')[1];
@@ -93,21 +98,46 @@ function pathActive(pathname, to, { end = false } = {}) {
   return pathname === to || pathname.startsWith(`${to}/`);
 }
 
+function scrollToId(id) {
+  const node = document.getElementById(id);
+  if (!node) return false;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  node.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  return true;
+}
+
+function isHomePath(pathname, lng) {
+  return pathname === `/${lng}` || pathname === `/${lng}/`;
+}
+
 function MarketTop({ cta = true }) {
   const { t } = useTranslation();
   const { lng } = useParams();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const home = `/${lng}`;
+  const landing = isHomePath(pathname, lng);
   const infoTo = `/${lng}/info`;
   const pricesTo = `/${lng}/precos`;
   const loginTo = `/${lng}/login`;
   const registerTo = `/${lng}/register`;
   useEffect(() => {
     setMenuOpen(false);
-  }, [pathname]);
+  }, [pathname, hash]);
+
+  const goHash = (id) => (event) => {
+    setMenuOpen(false);
+    if (!landing) return;
+    event.preventDefault();
+    scrollToId(id);
+    if (window.history?.replaceState) {
+      window.history.replaceState(null, '', `${home}#${id}`);
+    }
+  };
+
   return (
     <header className="topbar market-top">
-      <Link className="brand" to={`/${lng}`} aria-label="SpotStrat" onClick={() => setMenuOpen(false)}><BrandLogo height={39} /></Link>
+      <Link className="brand" to={home} aria-label="SpotStrat" onClick={() => setMenuOpen(false)}><BrandLogo height={39} /></Link>
       <div className="spacer" />
       <button
         type="button"
@@ -119,10 +149,34 @@ function MarketTop({ cta = true }) {
         {menuOpen ? t('navClose') : t('navOpen')}
       </button>
       <nav id="market-nav" className={`menu market-menu ${menuOpen ? 'is-open' : ''}`}>
-        <Link to={infoTo} aria-current={pathActive(pathname, infoTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('howNav')}</Link>
-        <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('pricesNav')}</Link>
+        {landing ? (
+          <>
+            <a href="#como" onClick={goHash('como')}>{t('howNav')}</a>
+            <a href="#estrategias" onClick={goHash('estrategias')}>{t('navStrategies')}</a>
+            <a href="#depoimentos" onClick={goHash('depoimentos')}>{t('navTestimonials')}</a>
+            <a href="#seguranca" onClick={goHash('seguranca')}>{t('navSecurity')}</a>
+            <a href="#faq" onClick={goHash('faq')}>{t('navFaq')}</a>
+            <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
+          </>
+        ) : (
+          <>
+            <Link to={infoTo} aria-current={pathActive(pathname, infoTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('howNav')}</Link>
+            <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
+          </>
+        )}
         <Link to={loginTo} aria-current={pathActive(pathname, loginTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('enter')}</Link>
-        {cta && <Link className="solid" to={registerTo} aria-current={pathActive(pathname, registerTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('lCta')}</Link>}
+        {cta && (
+          <Link
+            className="solid"
+            to={registerTo}
+            aria-current={pathActive(pathname, registerTo, { end: true }) ? 'page' : undefined}
+            data-cta="signup"
+            data-cta-placement="nav"
+            onClick={() => { setMenuOpen(false); trackSignupClick('nav'); }}
+          >
+            {t('lCta')}
+          </Link>
+        )}
       </nav>
       <ThemeToggle className="topbar-theme" />
       <Flags />
@@ -309,6 +363,7 @@ function SiteFooter() {
   const copy = (key) => t(key, lng ? { lng } : undefined);
   return (
     <footer className="site">
+      <p className="risk-banner">{copy('footerRisk')}</p>
       <div className="foot-brand">
         <Link className="brand" to={home} onClick={open(home)} aria-label="SpotStrat">
           <BrandLogo height={32} />
@@ -322,6 +377,8 @@ function SiteFooter() {
         <Link to={`/${lng}/cookies`} onClick={open(`/${lng}/cookies`)}>{copy('footerCookies')}</Link>
       </nav>
       <div className="foot-contact">
+        <p className="foot-support-label">{copy('footerSupport')}</p>
+        <a href="mailto:support@spotstrat.com">{copy('footerMail')}</a>
         <nav className="foot-social" aria-label={copy('footerSocial')}>
           <a className="foot-social-link" href="https://www.instagram.com/spotstrat" target="_blank" rel="noopener noreferrer">
             <IconInstagram />
@@ -332,7 +389,6 @@ function SiteFooter() {
             <span>{copy('footerDiscord')}</span>
           </a>
         </nav>
-        <a href="mailto:support@spotstrat.com">{copy('footerMail')}</a>
       </div>
     </footer>
   );
@@ -341,17 +397,25 @@ function SiteFooter() {
 function ShieldNote() {
   const { t } = useTranslation();
   return (
-    <section className="shield">
-      <span className="shield-mark" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-          <path d="M12 3l7 3v6c0 4.2-2.8 7.4-7 8.5C7.8 19.4 5 16.2 5 12V6l7-3z" stroke="currentColor" strokeWidth="1.6" />
-          <rect x="9" y="11" width="6" height="5" rx="1" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M10 11V9.5a2 2 0 0 1 4 0V11" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
-      </span>
-      <div>
-        <h2>{t('shieldT')}</h2>
-        <p>{t('shieldB')}</p>
+    <section id="seguranca" className="shield-band" aria-labelledby="shield-title">
+      <div className="shield">
+        <span className="shield-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3l7 3v6c0 4.2-2.8 7.4-7 8.5C7.8 19.4 5 16.2 5 12V6l7-3z" stroke="currentColor" strokeWidth="1.6" />
+            <rect x="9" y="11" width="6" height="5" rx="1" stroke="currentColor" strokeWidth="1.6" />
+            <path d="M10 11V9.5a2 2 0 0 1 4 0V11" stroke="currentColor" strokeWidth="1.6" />
+          </svg>
+        </span>
+        <div>
+          <h2 id="shield-title">{t('shieldT')}</h2>
+          <p>{t('shieldB')}</p>
+          <ul className="honesty">
+            <li>{t('v1')}</li>
+            <li>{t('v2')}</li>
+            <li>{t('v3')}</li>
+          </ul>
+          <p className="shield-line">{t('shieldLine')}</p>
+        </div>
       </div>
     </section>
   );
@@ -511,33 +575,32 @@ function Landing() {
     <div className="landing landing-v2">
       <MarketTop />
       <Hero />
-      <LandingJourney examples={[t('journeyEx1'), t('journeyEx2'), t('journeyEx3')]} />
+      <LaunchStats />
+      <LandingJourney />
+      <ReadyStrategies />
       <section className="proof-band">
         <UserTestimonials />
-        <ShieldNote />
-        <div className="proof-grid">
-          <div className="proof-copy">
-            <Badge>{t('presetsBadge')}</Badge>
-            <p className="lede">{t('presetsL')}</p>
-            <p className="kicker">{t('vaultK')}</p>
-            <h2>{t('vaultT')}</h2>
-            <p className="lede">{t('vaultB')}</p>
-            <ul className="honesty">
-              <li>{t('v1')}</li>
-              <li>{t('v2')}</li>
-              <li>{t('v3')}</li>
-            </ul>
-          </div>
-        </div>
       </section>
+      <ShieldNote />
+      <ForWho />
+      <Faq band />
       <section className="trial-band">
         <div>
           <h2>{t('trialT')}</h2>
           <p className="lede">{t('trialB')}</p>
-          <Link className="solid free" to={`/${lng}/register`} aria-label={t('finalCta')}>{t('finalCta')}</Link>
+          <RegisterCta placement="final" className="solid free" label={t('finalCta')} />
         </div>
       </section>
-      <Link className="landing-sticky-cta solid free" to={`/${lng}/register`} aria-label={t('finalCta')}>{t('finalCta')}</Link>
+      <Link
+        className="landing-sticky-cta solid free"
+        to={`/${lng}/register`}
+        aria-label={t('finalCta')}
+        data-cta="signup"
+        data-cta-placement="sticky"
+        onClick={() => trackSignupClick('sticky')}
+      >
+        {t('finalCta')}
+      </Link>
       <SiteFooter />
     </div>
   );
@@ -3398,10 +3461,19 @@ function PublicInfo() {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const id = hash.replace(/^#/, '');
+      const jump = () => {
+        if (!scrollToId(id)) scrollPageTop();
+      };
+      const timer = window.setTimeout(jump, 40);
+      return () => window.clearTimeout(timer);
+    }
     scrollPageTop();
-  }, [pathname]);
+    return undefined;
+  }, [pathname, hash]);
   return null;
 }
 

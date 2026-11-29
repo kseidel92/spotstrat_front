@@ -14,4 +14,5 @@ export const TESTIMONIAL_SLIDES = [
   { avatar: '/testimonials/avatar_14.png', i: 11 },
   { avatar: '/testimonials/avatar_15.png', i: 12 },
   { avatar: '/testimonials/avatar_16.png', i: 13 },
+  { avatar: '/testimonials/avatar_17.png', i: 14 },
 ];

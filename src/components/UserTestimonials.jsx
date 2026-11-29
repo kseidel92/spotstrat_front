@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { TESTIMONIAL_SLIDES } from '../data/testimonials';
-import { useSiteQuery } from '../store';
+import RegisterCta from './RegisterCta';
 import styles from './UserTestimonials.module.css';
 
 function usePerView() {
@@ -18,10 +17,41 @@ function usePerView() {
   return n;
 }
 
+function initialsOf(name) {
+  return String(name || '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
+}
+
+function Avatar({ src, name }) {
+  const [failed, setFailed] = useState(!src);
+  if (failed) {
+    return (
+      <span className={styles.avatarFallback} aria-hidden="true">
+        {initialsOf(name)}
+      </span>
+    );
+  }
+  return (
+    <img
+      className={styles.avatar}
+      src={src}
+      alt=""
+      width={56}
+      height={56}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export default function UserTestimonials() {
   const { t } = useTranslation();
-  const { lng } = useParams();
-  const { data: site } = useSiteQuery(undefined, { pollingInterval: 120000 });
   const perView = usePerView();
   const pageCount = Math.max(1, Math.ceil(TESTIMONIAL_SLIDES.length / perView));
   const [page, setPage] = useState(0);
@@ -40,18 +70,14 @@ export default function UserTestimonials() {
 
   const windowStart = page * perView;
   const visible = TESTIMONIAL_SLIDES.slice(windowStart, windowStart + perView);
-  const accounts = site?.accounts;
-  const proof = accounts != null && accounts > 0
-    ? t('testimonialsProof', { accounts })
-    : t('testimonialsProofFallback');
 
   return (
-    <section className={styles.wrap} aria-labelledby="testimonials-title">
+    <section id="depoimentos" className={styles.wrap} aria-labelledby="testimonials-title">
       <header className={styles.head}>
         <p className={styles.kicker}>{t('testimonialsKicker')}</p>
         <h2 id="testimonials-title" className={styles.title}>{t('testimonialsTitle')}</h2>
         <p className={styles.lede}>{t('testimonialsLede')}</p>
-        <p className={styles.proof} role="status">{proof}</p>
+        <p className={styles.proof} role="status">{t('testimonialsProof')}</p>
       </header>
 
       <div className={styles.stage}>
@@ -67,29 +93,24 @@ export default function UserTestimonials() {
         </button>
 
         <Track className={styles.track} perView={perView}>
-          {visible.map(({ avatar, i }) => (
-            <article key={`${avatar}-${i}`} className={styles.card}>
-              <div className={styles.quoteMark} aria-hidden="true">“</div>
-              <blockquote className={styles.quote}>
-                <p>{t(`testimonial${i}Quote`)}</p>
-              </blockquote>
-              <footer className={styles.who}>
-                <img
-                  className={styles.avatar}
-                  src={avatar}
-                  alt=""
-                  width={56}
-                  height={56}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <div className={styles.whoMeta}>
-                  <span className={styles.name}>{t(`testimonial${i}Name`)}</span>
-                  <span className={styles.context}>{t(`testimonial${i}Context`)}</span>
-                </div>
-              </footer>
-            </article>
-          ))}
+          {visible.map(({ avatar, i }) => {
+            const name = t(`testimonial${i}Name`);
+            return (
+              <article key={`${avatar}-${i}`} className={styles.card}>
+                <div className={styles.quoteMark} aria-hidden="true">“</div>
+                <blockquote className={styles.quote}>
+                  <p>{t(`testimonial${i}Quote`)}</p>
+                </blockquote>
+                <footer className={styles.who}>
+                  <Avatar src={avatar} name={name} />
+                  <div className={styles.whoMeta}>
+                    <span className={styles.name}>{name}</span>
+                    <span className={styles.context}>{t(`testimonial${i}Context`)}</span>
+                  </div>
+                </footer>
+              </article>
+            );
+          })}
         </Track>
 
         <button
@@ -131,7 +152,13 @@ export default function UserTestimonials() {
       </div>
 
       <p className={styles.ctaLead}>{t('testimonialsCta')}</p>
-      <Link className={styles.ctaBtn} to={`/${lng}/register`}>{t('testimonialsCtaBtn')} →</Link>
+      <RegisterCta
+        placement="testimonials"
+        className={styles.ctaBtn}
+        clusterClass={styles.ctaCluster}
+        label={`${t('testimonialsCtaBtn')} →`}
+        stacked
+      />
     </section>
   );
 }

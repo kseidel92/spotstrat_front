@@ -1,5 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import RegisterCta from './RegisterCta';
 import styles from './LandingJourney.module.css';
 
 const STEPS = [
@@ -8,11 +8,10 @@ const STEPS = [
   { t: 'stepLiveT', b: 'stepLive', n: '03' },
 ];
 
-export default function LandingJourney({ examples = [] }) {
+export default function LandingJourney() {
   const { t } = useTranslation();
-  const { lng } = useParams();
   return (
-    <section className={styles.wrap} aria-labelledby="journey-title">
+    <section id="como" className={styles.wrap} aria-labelledby="journey-title">
       <div className={styles.inner}>
         <p className={styles.kicker}>{t('idealK')}</p>
         <h2 id="journey-title" className={styles.title}>{t('idealT')}</h2>
@@ -26,13 +25,13 @@ export default function LandingJourney({ examples = [] }) {
             </li>
           ))}
         </ol>
-        {!!examples.length && (
-          <div className={styles.chips}>
-            {examples.map((ex) => <span key={ex} className={styles.chip}>{ex}</span>)}
-          </div>
-        )}
+        <aside className={styles.example} aria-labelledby="example-title">
+          <p className={styles.exampleKicker}>{t('exampleK')}</p>
+          <h3 id="example-title">{t('exampleT')}</h3>
+          <p>{t('exampleB')}</p>
+        </aside>
         <div className={styles.cta}>
-          <Link className={styles.btn} to={`/${lng}/register`}>{t('freeCta')}</Link>
+          <RegisterCta placement="steps" className={styles.btn} />
         </div>
       </div>
     </section>
