@@ -165,7 +165,7 @@
   font-size: 0.95rem;
   letter-spacing: -0.02em;
   text-decoration: none;
-  color: var(--on-accent);
+  color: var(--accent-contrast);
   background: var(--accent);
   box-shadow: var(--shadow-soft);
   transition: transform 0.15s ease, filter 0.15s ease;
