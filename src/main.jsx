@@ -409,11 +409,6 @@ function ShieldNote() {
         <div>
           <h2 id="shield-title">{t('shieldT')}</h2>
           <p>{t('shieldB')}</p>
-          <ul className="honesty">
-            <li>{t('v1')}</li>
-            <li>{t('v2')}</li>
-            <li>{t('v3')}</li>
-          </ul>
           <p className="shield-line">{t('shieldLine')}</p>
         </div>
       </div>
