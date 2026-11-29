@@ -19,23 +19,23 @@ function usePerView() {
 export default function UserTestimonials() {
   const { t } = useTranslation();
   const perView = usePerView();
-  const maxStart = Math.max(0, TESTIMONIAL_SLIDES.length - perView);
-  const [start, setStart] = useState(0);
+  const pageCount = Math.max(1, Math.ceil(TESTIMONIAL_SLIDES.length / perView));
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
-    setStart((s) => Math.min(s, maxStart));
-  }, [maxStart]);
+    setPage((p) => Math.min(p, pageCount - 1));
+  }, [pageCount]);
 
   const prev = useCallback(() => {
-    setStart((s) => (s <= 0 ? maxStart : s - 1));
-  }, [maxStart]);
+    setPage((p) => (p <= 0 ? pageCount - 1 : p - 1));
+  }, [pageCount]);
 
   const next = useCallback(() => {
-    setStart((s) => (s >= maxStart ? 0 : s + 1));
-  }, [maxStart]);
+    setPage((p) => (p >= pageCount - 1 ? 0 : p + 1));
+  }, [pageCount]);
 
-  const visible = TESTIMONIAL_SLIDES.slice(start, start + perView);
-  const dots = maxStart + 1;
+  const windowStart = page * perView;
+  const visible = TESTIMONIAL_SLIDES.slice(windowStart, windowStart + perView);
 
   return (
     <section className={styles.wrap} aria-labelledby="testimonials-title">
@@ -59,7 +59,7 @@ export default function UserTestimonials() {
 
         <Track className={styles.track} perView={perView}>
           {visible.map(({ avatar, i }) => (
-            <article key={i} className={styles.card}>
+            <article key={`${avatar}-${i}`} className={styles.card}>
               <div className={styles.quoteMark} aria-hidden="true">“</div>
               <blockquote className={styles.quote}>
                 <p>{t(`testimonial${i}Quote`)}</p>
@@ -106,14 +106,14 @@ export default function UserTestimonials() {
       </div>
 
       <div className={styles.dots} role="tablist" aria-label={t('testimonialsDotsAria')}>
-        {Array.from({ length: dots }, (_, d) => (
+        {Array.from({ length: pageCount }, (_, d) => (
           <button
             key={d}
             type="button"
             role="tab"
-            aria-selected={start === d}
-            className={start === d ? styles.dotOn : styles.dot}
-            onClick={() => setStart(d)}
+            aria-selected={page === d}
+            className={page === d ? styles.dotOn : styles.dot}
+            onClick={() => setPage(d)}
           />
         ))}
       </div>
