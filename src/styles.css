@@ -970,6 +970,19 @@ body:has(.landing) { background: var(--bg); }
   flex-wrap: nowrap;
   gap: 2px;
 }
+@media (min-width: 901px) {
+  header.topbar.market-top .market-menu {
+    display: flex;
+    position: static;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
 @media (max-width: 1240px) and (min-width: 901px) {
   .landing .topbar .menu a {
     padding: 7px 8px;
