@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { TESTIMONIAL_SLIDES } from '../data/testimonials';
+import { useSiteQuery } from '../store';
 import styles from './UserTestimonials.module.css';
 
 function usePerView() {
@@ -18,6 +20,8 @@ function usePerView() {
 
 export default function UserTestimonials() {
   const { t } = useTranslation();
+  const { lng } = useParams();
+  const { data: site } = useSiteQuery(undefined, { pollingInterval: 120000 });
   const perView = usePerView();
   const pageCount = Math.max(1, Math.ceil(TESTIMONIAL_SLIDES.length / perView));
   const [page, setPage] = useState(0);
@@ -36,6 +40,10 @@ export default function UserTestimonials() {
 
   const windowStart = page * perView;
   const visible = TESTIMONIAL_SLIDES.slice(windowStart, windowStart + perView);
+  const accounts = site?.accounts;
+  const proof = accounts != null && accounts > 0
+    ? t('testimonialsProof', { accounts })
+    : t('testimonialsProofFallback');
 
   return (
     <section className={styles.wrap} aria-labelledby="testimonials-title">
@@ -43,6 +51,7 @@ export default function UserTestimonials() {
         <p className={styles.kicker}>{t('testimonialsKicker')}</p>
         <h2 id="testimonials-title" className={styles.title}>{t('testimonialsTitle')}</h2>
         <p className={styles.lede}>{t('testimonialsLede')}</p>
+        <p className={styles.proof} role="status">{proof}</p>
       </header>
 
       <div className={styles.stage}>
@@ -69,12 +78,15 @@ export default function UserTestimonials() {
                   className={styles.avatar}
                   src={avatar}
                   alt=""
-                  width={48}
-                  height={48}
+                  width={56}
+                  height={56}
                   loading="lazy"
                   decoding="async"
                 />
-                <span className={styles.name}>{t(`testimonial${i}Name`)}</span>
+                <div className={styles.whoMeta}>
+                  <span className={styles.name}>{t(`testimonial${i}Name`)}</span>
+                  <span className={styles.context}>{t(`testimonial${i}Context`)}</span>
+                </div>
               </footer>
             </article>
           ))}
@@ -117,6 +129,9 @@ export default function UserTestimonials() {
           />
         ))}
       </div>
+
+      <p className={styles.ctaLead}>{t('testimonialsCta')}</p>
+      <Link className={styles.ctaBtn} to={`/${lng}/register`}>{t('testimonialsCtaBtn')} →</Link>
     </section>
   );
 }

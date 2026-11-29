@@ -28,11 +28,26 @@
 }
 
 .lede {
-  margin: 0;
+  margin: 0 0 14px;
   color: var(--text-soft);
   font-size: 1rem;
   line-height: 1.55;
   max-width: 52ch;
+}
+
+.proof {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  max-width: min(100%, 42rem);
 }
 
 .stage {
@@ -101,8 +116,8 @@
 }
 
 .avatar {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid var(--border);
@@ -110,12 +125,60 @@
   flex-shrink: 0;
 }
 
+.whoMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
 .name {
   font-family: var(--font);
   font-weight: 650;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   letter-spacing: -0.02em;
   color: var(--text);
+}
+
+.context {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  letter-spacing: -0.01em;
+}
+
+.ctaLead {
+  margin: 26px 0 10px;
+  text-align: center;
+  font-size: 1.02rem;
+  color: var(--text-soft);
+  letter-spacing: -0.01em;
+}
+
+.ctaBtn {
+  display: table;
+  margin: 0 auto;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: var(--font);
+  font-weight: 650;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--on-accent);
+  background: var(--accent);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.ctaBtn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.ctaBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .navBtn {
