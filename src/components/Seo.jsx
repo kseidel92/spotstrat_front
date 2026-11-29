@@ -49,13 +49,13 @@ const PAGE = {
   },
   info: {
     title: {
-      'pt-BR': 'Como funciona | SpotStrat',
-      en: 'How it works | SpotStrat',
-      es: 'Cómo funciona | SpotStrat',
-      'es-MX': 'Cómo funciona | SpotStrat',
-      fr: 'Comment ça marche | SpotStrat',
-      de: 'So funktioniert’s | SpotStrat',
-      ja: '仕組み | SpotStrat',
+      'pt-BR': 'Wiki | SpotStrat',
+      en: 'Wiki | SpotStrat',
+      es: 'Wiki | SpotStrat',
+      'es-MX': 'Wiki | SpotStrat',
+      fr: 'Wiki | SpotStrat',
+      de: 'Wiki | SpotStrat',
+      ja: 'Wiki | SpotStrat',
     },
     description: {
       'pt-BR': 'Crie com a IA, simule sem custo e opere na sua máquina. Entenda o fluxo SpotStrat.',
@@ -284,7 +284,7 @@ function authPageKey(pathname) {
 
 function pageKey(pathname) {
   if (/\/(precos)(\/|$)/.test(pathname)) return 'prices';
-  if (/\/(info|ajuda)(\/|$)/.test(pathname)) return 'info';
+  if (/\/(wiki|info|ajuda)(\/|$)/.test(pathname)) return 'info';
   if (/\/privacy(\/|$)/.test(pathname)) return 'privacy';
   if (/\/cookies(\/|$)/.test(pathname)) return 'cookies';
   if (/\/(termos|terms)(\/|$)/.test(pathname)) return 'terms';

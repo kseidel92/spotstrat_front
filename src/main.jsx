@@ -117,7 +117,7 @@ function MarketTop({ cta = true }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const home = `/${lng}`;
   const landing = isHomePath(pathname, lng);
-  const infoTo = `/${lng}/info`;
+  const wikiTo = `/${lng}/wiki`;
   const pricesTo = `/${lng}/precos`;
   const loginTo = `/${lng}/login`;
   const registerTo = `/${lng}/register`;
@@ -156,11 +156,12 @@ function MarketTop({ cta = true }) {
             <a href="#depoimentos" onClick={goHash('depoimentos')}>{t('navTestimonials')}</a>
             <a href="#seguranca" onClick={goHash('seguranca')}>{t('navSecurity')}</a>
             <a href="#faq" onClick={goHash('faq')}>{t('navFaq')}</a>
+            <Link to={wikiTo} aria-current={pathActive(pathname, wikiTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navWiki')}</Link>
             <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
           </>
         ) : (
           <>
-            <Link to={infoTo} aria-current={pathActive(pathname, infoTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('howNav')}</Link>
+            <Link to={wikiTo} aria-current={pathActive(pathname, wikiTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navWiki')}</Link>
             <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
           </>
         )}
@@ -372,6 +373,7 @@ function SiteFooter() {
         <p className="copy">{copy('footerCopy')}</p>
       </div>
       <nav className="foot-legal" aria-label={copy('footerLegal')}>
+        <Link to={`/${lng}/wiki`} onClick={open(`/${lng}/wiki`)}>{copy('navWiki')}</Link>
         <Link to={`/${lng}/termos`} onClick={open(`/${lng}/termos`)}>{copy('footerTerms')}</Link>
         <Link to={`/${lng}/privacy`} onClick={open(`/${lng}/privacy`)}>{copy('footerPrivacy')}</Link>
         <Link to={`/${lng}/cookies`} onClick={open(`/${lng}/cookies`)}>{copy('footerCookies')}</Link>
@@ -1318,7 +1320,7 @@ function MoreNav({ app, onHelp, onPrices, onMore }) {
       </button>
       {open ? (
         <div className="more-nav-panel" role="menu">
-          <Link role="menuitem" to={`${app}/info`} aria-current={onHelp ? 'page' : undefined} onClick={() => setOpen(false)}>{t('infoNav')}</Link>
+          <Link role="menuitem" to={`${app}/wiki`} aria-current={onHelp ? 'page' : undefined} onClick={() => setOpen(false)}>{t('navWiki')}</Link>
           <Link role="menuitem" to={`${app}/precos`} aria-current={onPrices ? 'page' : undefined} onClick={() => setOpen(false)}>{t('pricesNav')}</Link>
         </div>
       ) : null}
@@ -1339,7 +1341,7 @@ function DeskBar() {
   const onCreate = pathActive(path, `${app}/criar`);
   const onAlarms = pathActive(path, `${app}/alarmes`);
   const onAccount = pathActive(path, `${app}/account`);
-  const onHelp = pathActive(path, `${app}/info`) || pathActive(path, `${app}/ajuda`);
+  const onHelp = pathActive(path, `${app}/wiki`) || pathActive(path, `${app}/info`) || pathActive(path, `${app}/ajuda`);
   const onLab = pathActive(path, `${app}/laboratorio`);
   const onPrices = pathActive(path, `${app}/precos`);
   const onMore = onHelp || onPrices;
@@ -1382,7 +1384,7 @@ function RequireDesk({ allowExpired = false }) {
   const token = useSelector((s) => s.auth.token);
   const { data, isLoading, isFetching, error, isError, refetch } = useMeQuery();
   const [waited, setWaited] = useState(false);
-  const staticDesk = /\/app\/(info|ajuda|precos)(\/|$)/.test(location.pathname);
+  const staticDesk = /\/app\/(wiki|info|ajuda|precos)(\/|$)/.test(location.pathname);
   useEffect(() => { connectStream(); }, []);
   useEffect(() => {
     const timer = setTimeout(() => setWaited(true), 3000);
@@ -1735,7 +1737,7 @@ function TradeBook({ trades, position }) {
         <p>
           <a href="#scan">{t('emptyTradesScanLink')}</a>
           {' · '}
-          <Link to={`/${lng}/app/info#trades`}>{t('emptyTradesHelpLink')}</Link>
+          <Link to={`/${lng}/app/wiki#trades`}>{t('emptyTradesHelpLink')}</Link>
         </p>
       </div>
     );
@@ -3455,6 +3457,12 @@ function PublicInfo() {
   );
 }
 
+function RedirectWiki({ inApp = false }) {
+  const { lng } = useParams();
+  const { hash } = useLocation();
+  return <Navigate to={`/${lng}${inApp ? '/app' : ''}/wiki${hash || ''}`} replace />;
+}
+
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
@@ -3483,7 +3491,8 @@ function App() {
             <Route path="/" element={<LangRedirect />} />
             <Route path="/:lng" element={<Guard><Landing /></Guard>} />
             <Route path="/:lng/precos" element={<Guard><Prices /></Guard>} />
-            <Route path="/:lng/info" element={<Guard><PublicInfo /></Guard>} />
+            <Route path="/:lng/wiki" element={<Guard><PublicInfo /></Guard>} />
+            <Route path="/:lng/info" element={<RedirectWiki />} />
             <Route path="/:lng/privacy" element={<Guard><Legal page="privacy" /></Guard>} />
             <Route path="/:lng/terms" element={<Guard><Legal page="terms" /></Guard>} />
             <Route path="/:lng/termos" element={<Guard><Legal page="terms" /></Guard>} />
@@ -3507,8 +3516,9 @@ function App() {
                 <Route path="historico" element={<LabLegacyRedirect />} />
               </Route>
               <Route path="precos" element={<DeskPrices />} />
-              <Route path="info" element={<Info />} />
-              <Route path="ajuda" element={<Navigate to="../info" replace />} />
+              <Route path="wiki" element={<Info />} />
+              <Route path="info" element={<RedirectWiki inApp />} />
+              <Route path="ajuda" element={<RedirectWiki inApp />} />
               <Route path="account" element={<Account />} />
               <Route path="checkout/return" element={<CheckoutReturn />} />
               <Route path="checkout" element={<Checkout />} />

@@ -287,6 +287,22 @@ const shared = {
     de: 'FAQ',
     ja: 'FAQ',
   },
+  navWiki: {
+    'pt-BR': 'Wiki',
+    en: 'Wiki',
+    es: 'Wiki',
+    fr: 'Wiki',
+    de: 'Wiki',
+    ja: 'Wiki',
+  },
+  infoNav: {
+    'pt-BR': 'Wiki',
+    en: 'Wiki',
+    es: 'Wiki',
+    fr: 'Wiki',
+    de: 'Wiki',
+    ja: 'Wiki',
+  },
   navPrice: {
     'pt-BR': 'Preço',
     en: 'Pricing',
