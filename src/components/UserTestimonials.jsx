@@ -103,10 +103,7 @@ export default function UserTestimonials() {
                 </blockquote>
                 <footer className={styles.who}>
                   <Avatar src={avatar} name={name} />
-                  <div className={styles.whoMeta}>
-                    <span className={styles.name}>{name}</span>
-                    <span className={styles.context}>{t(`testimonial${i}Context`)}</span>
-                  </div>
+                  <span className={styles.name}>{name}</span>
                 </footer>
               </article>
             );

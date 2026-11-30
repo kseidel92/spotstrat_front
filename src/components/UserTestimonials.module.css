@@ -137,26 +137,13 @@
   letter-spacing: 0.02em;
 }
 
-.whoMeta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
 .name {
+  min-width: 0;
   font-family: var(--font);
   font-weight: 650;
   font-size: 0.95rem;
   letter-spacing: -0.02em;
   color: var(--text);
-}
-
-.context {
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: var(--text-muted);
-  letter-spacing: -0.01em;
 }
 
 .ctaLead {
