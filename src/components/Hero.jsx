@@ -5,6 +5,7 @@ import styles from './Hero.module.css';
 import img1 from './img_1.jpg';
 import img3 from './img_3.jpg';
 import HeroPanel from './HeroPanel';
+import { useSocialProofStats } from '../hooks/useSocialProofStats';
 
 function Title({ text, accent }) {
   const mark = String(accent || '').trim();
@@ -36,6 +37,7 @@ export default function Hero() {
   const { t } = useTranslation();
   const { lng } = useParams();
   const title = t('hero');
+  const social = useSocialProofStats();
 
   return (
     <section className={styles.hero}>
@@ -64,8 +66,10 @@ export default function Hero() {
             </a>
           </div>
           <p className={styles.note}>{t('heroCtaNote')}</p>
-          <p className={styles.proof}>{t('heroProof')}</p>
-          <p className={styles.launch}>{t('heroLaunch')}</p>
+          <p className={styles.proof}>{t('heroProof', { strategies: social.strategies })}</p>
+          <p className={styles.launch}>
+            {t('heroLaunch', { accounts: social.accounts, strategies: social.strategies })}
+          </p>
           <ol className={styles.rail}>
             <li><span>1</span>{t('stepCreateT')}</li>
             <li><span>2</span>{t('stepSimT')}</li>

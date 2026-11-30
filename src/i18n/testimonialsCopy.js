@@ -24,20 +24,30 @@ const sharedMeta = {
     ja: '勘で決めるのをやめて、賭ける前に試すようになった人たち。',
   },
   testimonialsProof: {
-    'pt-BR': 'Lançamos em 10 de novembro · 240 contas · 620 estratégias no simulador',
-    en: 'Launched November 10 · 240 accounts · 620 strategies in the simulator',
-    es: 'Lanzamos el 10 de noviembre · 240 cuentas · 620 estrategias en el simulador',
-    fr: 'Lancement le 10 novembre · 240 comptes · 620 stratégies au simulateur',
-    de: 'Start am 10. November · 240 Konten · 620 Strategien im Simulator',
-    ja: '11月10日公開 · 240アカウント · シミュで620の戦略',
+    'pt-BR':
+      'Lançamos em 10 de novembro · mais de {{accounts}} contas · mais de {{strategies}} estratégias no simulador',
+    en:
+      'Launched November 10 · over {{accounts}} accounts · over {{strategies}} strategies in the simulator',
+    es:
+      'Lanzamos el 10 de noviembre · más de {{accounts}} cuentas · más de {{strategies}} estrategias en el simulador',
+    fr:
+      'Lancement le 10 novembre · plus de {{accounts}} comptes · plus de {{strategies}} stratégies au simulateur',
+    de:
+      'Start am 10. November · über {{accounts}} Konten · über {{strategies}} Strategien im Simulator',
+    ja: '11月10日公開 · {{accounts}}以上アカウント · シミュで{{strategies}}以上の戦略',
   },
   testimonialsProofFallback: {
-    'pt-BR': 'Lançamos em 10 de novembro · 240 contas · 620 estratégias no simulador',
-    en: 'Launched November 10 · 240 accounts · 620 strategies in the simulator',
-    es: 'Lanzamos el 10 de noviembre · 240 cuentas · 620 estrategias en el simulador',
-    fr: 'Lancement le 10 novembre · 240 comptes · 620 stratégies au simulateur',
-    de: 'Start am 10. November · 240 Konten · 620 Strategien im Simulator',
-    ja: '11月10日公開 · 240アカウント · シミュで620の戦略',
+    'pt-BR':
+      'Lançamos em 10 de novembro · mais de {{accounts}} contas · mais de {{strategies}} estratégias no simulador',
+    en:
+      'Launched November 10 · over {{accounts}} accounts · over {{strategies}} strategies in the simulator',
+    es:
+      'Lanzamos el 10 de noviembre · más de {{accounts}} cuentas · más de {{strategies}} estrategias en el simulador',
+    fr:
+      'Lancement le 10 novembre · plus de {{accounts}} comptes · plus de {{strategies}} stratégies au simulateur',
+    de:
+      'Start am 10. November · über {{accounts}} Konten · über {{strategies}} Strategien im Simulator',
+    ja: '11月10日公開 · {{accounts}}以上アカウント · シミュで{{strategies}}以上の戦略',
   },
   testimonialsCta: {
     'pt-BR': 'Quer testar sem arriscar também?',

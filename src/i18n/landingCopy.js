@@ -95,6 +95,14 @@ const shared = {
     de: 'Start am 10. November',
     ja: '11月10日公開',
   },
+  statsMoreThan: {
+    'pt-BR': 'Mais de {{n}}',
+    en: 'Over {{n}}',
+    es: 'Más de {{n}}',
+    fr: 'Plus de {{n}}',
+    de: 'Über {{n}}',
+    ja: '{{n}}以上',
+  },
   statsAccountsN: {
     'pt-BR': '240', en: '240', es: '240', fr: '240', de: '240', ja: '240',
   },
@@ -137,20 +145,25 @@ const shared = {
     ja: '公開からの利用状況です。成績ではありません。',
   },
   heroProof: {
-    'pt-BR': 'Já são 620 estratégias criadas e testadas no simulador.',
-    en: '620 strategies already created and tested in the simulator.',
-    es: 'Ya son 620 estrategias creadas y probadas en el simulador.',
-    fr: 'Déjà 620 stratégies créées et testées au simulateur.',
-    de: 'Schon 620 Strategien erstellt und im Simulator getestet.',
-    ja: 'すでに620の戦略がシミュレーターで作られ、試されています。',
+    'pt-BR': 'Já são mais de {{strategies}} estratégias criadas e testadas no simulador.',
+    en: 'Over {{strategies}} strategies created and tested in the simulator so far.',
+    es: 'Ya hay más de {{strategies}} estrategias creadas y probadas en el simulador.',
+    fr: 'Déjà plus de {{strategies}} stratégies créées et testées au simulateur.',
+    de: 'Bereits über {{strategies}} Strategien erstellt und im Simulator getestet.',
+    ja: 'すでに{{strategies}}以上の戦略がシミュレーターで作られ、試されています。',
   },
   heroLaunch: {
-    'pt-BR': 'Lançamos em 10 de novembro · 240 contas · 620 estratégias no simulador',
-    en: 'Launched November 10 · 240 accounts · 620 strategies in the simulator',
-    es: 'Lanzamos el 10 de noviembre · 240 cuentas · 620 estrategias en el simulador',
-    fr: 'Lancement le 10 novembre · 240 comptes · 620 stratégies au simulateur',
-    de: 'Start am 10. November · 240 Konten · 620 Strategien im Simulator',
-    ja: '11月10日公開 · 240アカウント · シミュで620の戦略',
+    'pt-BR':
+      'Lançamos em 10 de novembro · mais de {{accounts}} contas · mais de {{strategies}} estratégias no simulador',
+    en:
+      'Launched November 10 · over {{accounts}} accounts · over {{strategies}} strategies in the simulator',
+    es:
+      'Lanzamos el 10 de noviembre · más de {{accounts}} cuentas · más de {{strategies}} estrategias en el simulador',
+    fr:
+      'Lancement le 10 novembre · plus de {{accounts}} comptes · plus de {{strategies}} stratégies au simulateur',
+    de:
+      'Start am 10. November · über {{accounts}} Konten · über {{strategies}} Strategien im Simulator',
+    ja: '11月10日公開 · {{accounts}}以上アカウント · シミュで{{strategies}}以上の戦略',
   },
   idealT: {
     'pt-BR': 'Criar, simular e operar — um robô que trabalha por você.',

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TESTIMONIAL_SLIDES } from '../data/testimonials';
 import RegisterCta from './RegisterCta';
+import { useSocialProofStats } from '../hooks/useSocialProofStats';
 import styles from './UserTestimonials.module.css';
 
 function usePerView() {
@@ -52,6 +53,7 @@ function Avatar({ src, name }) {
 
 export default function UserTestimonials() {
   const { t } = useTranslation();
+  const social = useSocialProofStats();
   const perView = usePerView();
   const pageCount = Math.max(1, Math.ceil(TESTIMONIAL_SLIDES.length / perView));
   const [page, setPage] = useState(0);
@@ -77,7 +79,12 @@ export default function UserTestimonials() {
         <p className={styles.kicker}>{t('testimonialsKicker')}</p>
         <h2 id="testimonials-title" className={styles.title}>{t('testimonialsTitle')}</h2>
         <p className={styles.lede}>{t('testimonialsLede')}</p>
-        <p className={styles.proof} role="status">{t('testimonialsProof')}</p>
+        <p className={styles.proof} role="status">
+          {t('testimonialsProof', {
+            accounts: social.accounts,
+            strategies: social.strategies,
+          })}
+        </p>
       </header>
 
       <div className={styles.stage}>
