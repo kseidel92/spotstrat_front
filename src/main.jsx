@@ -375,7 +375,7 @@ function SiteFooter() {
         <p className="foot-support-label">{copy('footerSupport')}</p>
         <a href="mailto:support@spotstrat.com">{copy('footerMail')}</a>
         <nav className="foot-social" aria-label={copy('footerSocial')}>
-          <a className="foot-social-link" href="https://www.instagram.com/spotstrat" target="_blank" rel="noopener noreferrer">
+          <a className="foot-social-link" href="https://www.instagram.com/spotstratbr" target="_blank" rel="noopener noreferrer">
             <IconInstagram />
             <span>{copy('footerInstagram')}</span>
           </a>
