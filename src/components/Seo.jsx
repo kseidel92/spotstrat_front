@@ -2,38 +2,9 @@ import { useEffect } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LOCALES } from '../i18n';
-import { ADS_COMPLIANCE_MODE } from '../config/adsCompliance';
 
 const SITE = 'https://www.spotstrat.com';
 const DEFAULT_IMAGE = `${SITE}/og.png`;
-
-const COMPLIANCE_HOME = {
-  title: {
-    'pt-BR': 'SpotStrat — Estratégias crypto com IA | Simulador',
-    en: 'SpotStrat — AI crypto strategies | Simulator',
-    es: 'SpotStrat — Estrategias crypto con IA | Simulador',
-    'es-MX': 'SpotStrat — Estrategias crypto con IA | Simulador',
-    fr: 'SpotStrat — Stratégies crypto avec IA | Simulateur',
-    de: 'SpotStrat — Krypto-Strategien mit KI | Simulator',
-    ja: 'SpotStrat — AI暗号戦略 | シミュレーター',
-  },
-  description: {
-    'pt-BR':
-      'Crie e compare estratégias de cripto com IA no simulador e no backtest. Saldo virtual. Não somos corretora, não custodiamos e não executamos ordens.',
-    en:
-      'Create and compare crypto strategies with AI in the simulator and backtests. Virtual balance. Not a broker; no custody or order execution.',
-    es:
-      'Crea y compara estrategias crypto con IA en simulador y backtest. Saldo virtual. No somos exchange ni ejecutamos órdenes.',
-    'es-MX':
-      'Crea y compara estrategias crypto con IA en simulador y backtest. Saldo virtual. No somos exchange ni ejecutamos órdenes.',
-    fr:
-      'Créez et comparez des stratégies crypto avec l’IA en simulation. Solde virtuel. Pas de courtier ni d’exécution d’ordres.',
-    de:
-      'Krypto-Strategien mit KI im Simulator erstellen und vergleichen. Virtuelles Guthaben. Kein Broker, keine Orderausführung.',
-    ja:
-      'AIで暗号戦略を作成・比較。仮想残高のシミュレーター。ブローカーではなく、注文執行もしません。',
-  },
-};
 
 const PAGE = {
   home: {
@@ -336,17 +307,12 @@ export default function Seo() {
     const privatePage = key === 'auth';
     const authPack = authKey ? AUTH_PAGES[authKey] : null;
     const pack = PAGE[key] || PAGE.home;
-    const complianceHome = ADS_COMPLIANCE_MODE && key === 'home';
     const title = authPack
       ? pick(authPack.title, lng)
-      : complianceHome
-        ? pick(COMPLIANCE_HOME.title, lng)
-        : pick(pack.title, lng);
+      : pick(pack.title, lng);
     const description = authPack
       ? pick(authPack.description, lng)
-      : complianceHome
-        ? pick(COMPLIANCE_HOME.description, lng)
-        : pick(pack.description, lng);
+      : pick(pack.description, lng);
     const path = pathname === '/' ? `/${lng}` : pathname;
     const url = `${SITE}${path.startsWith('/') ? path : `/${path}`}`;
 
