@@ -48,12 +48,12 @@ const sharedMeta = {
     ja: 'あなたもリスクなく試しますか？',
   },
   testimonialsCtaBtn: {
-    'pt-BR': 'Criar conta grátis',
-    en: 'Create a free account',
-    es: 'Crear cuenta gratis',
-    fr: 'Créer un compte gratuit',
-    de: 'Kostenloses Konto',
-    ja: '無料でアカウント作成',
+    'pt-BR': 'Criar conta',
+    en: 'Create account',
+    es: 'Crear cuenta',
+    fr: 'Créer un compte',
+    de: 'Konto anlegen',
+    ja: '口座を作る',
   },
   testimonialsPrev: {
     'pt-BR': 'Depoimento anterior',

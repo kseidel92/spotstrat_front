@@ -155,9 +155,10 @@ function MarketTop({ cta = true }) {
         className="nav-toggle"
         aria-expanded={menuOpen}
         aria-controls="market-nav"
+        aria-label={menuOpen ? t('navClose') : t('navOpen')}
         onClick={() => setMenuOpen((open) => !open)}
       >
-        {menuOpen ? t('navClose') : t('navOpen')}
+        <span className="nav-toggle-bars" aria-hidden="true" data-open={menuOpen ? 'true' : 'false'} />
       </button>
       <nav id="market-nav" className={`menu market-menu ${menuOpen ? 'is-open' : ''}`}>
         {navSection('como', t('howNav'))}
