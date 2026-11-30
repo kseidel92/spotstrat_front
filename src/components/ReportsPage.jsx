@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useDispatch, useSelector } from 'react-redux';
-import { useDeskQuery, usePauseMutation, useResumeMutation, useResetMutation, useRemoveMutation, useRestoreMutation, api, ingest } from '../store';
+import { useSelector } from 'react-redux';
+import { useDeskQuery, usePauseMutation, useResumeMutation, useResetMutation, useRemoveMutation } from '../store';
 import { useConfirm } from '../confirm';
 import StrategyHelpBalloon from './StrategyHelpBalloon';
+import PresetGift from './PresetGift';
 import { formatPaperMoney } from '../lib/localeFormat';
 import { presetLabel } from '../presetNames';
 import css from './ReportsPage.module.css';
@@ -112,7 +113,6 @@ export default function ReportsPage() {
   const waiting = !strategies.length && (isLoading || (isFetching && !data)) && !isError;
   const mare = live.mare || data?.mare;
   const connection = live.connection || data?.connection;
-  const dispatch = useDispatch();
   const ask = useConfirm();
   const [params, setParams] = useSearchParams();
   const kind = ['preset', 'recipe'].includes(params.get('kind')) ? params.get('kind') : 'all';
@@ -120,8 +120,6 @@ export default function ReportsPage() {
   const [resume] = useResumeMutation();
   const [reset] = useResetMutation();
   const [remove] = useRemoveMutation();
-  const [restore, { isLoading: restoring }] = useRestoreMutation();
-  const [restoreMsg, setRestoreMsg] = useState('');
   const [query, setQuery] = useState('');
   const [createdToast, setCreatedToast] = useState(null);
   const [verifiedToast, setVerifiedToast] = useState(Boolean(loc.state?.justVerified));
@@ -187,19 +185,8 @@ export default function ReportsPage() {
     : connection ? t('connDown')
       : '…';
 
-  async function onRestore() {
-    setRestoreMsg('');
-    try {
-      await restore().unwrap();
-      try {
-        const state = await dispatch(api.endpoints.desk.initiate(undefined, { subscribe: false, forceRefetch: true })).unwrap();
-        dispatch(ingest({ type: 'snapshot', ...state }));
-      } catch { /* ignore */ }
-      setRestoreMsg(t('restoreDone'));
-    } catch {
-      setRestoreMsg('');
-    }
-  }
+  const hasPresets = strategies.some((s) => s.type === 'preset');
+  const giftAvailable = !hasPresets && !waiting && !isError;
 
   return (
     <div className={`wrap ${css.page}`}>
@@ -431,10 +418,7 @@ export default function ReportsPage() {
         </div>
       </section>
 
-      <div className={css.restore}>
-        <button className={css.ghost} type="button" disabled={restoring} onClick={onRestore}>{restoring ? '…' : t('restore')}</button>
-        {restoreMsg && <span>{restoreMsg}</span>}
-      </div>
+      <PresetGift show={giftAvailable} />
 
       <StrategyHelpBalloon strategies={strategies} />
     </div>

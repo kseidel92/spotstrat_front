@@ -292,6 +292,45 @@ const shared = {
     de: 'So funktioniert’s',
     ja: '仕組み',
   },
+  giftPromoBadge: {
+    'pt-BR': 'Presente', en: 'Gift', es: 'Regalo', fr: 'Cadeau', de: 'Geschenk', ja: 'プレゼント',
+  },
+  giftPromoKicker: {
+    'pt-BR': 'Ao criar sua conta', en: 'When you sign up', es: 'Al crear tu cuenta', fr: 'En créant votre compte', de: 'Mit deinem Konto', ja: 'アカウント作成で',
+  },
+  giftPromoTitle: {
+    'pt-BR': 'Ganhe 6 estratégias prontas e validadas com o robô',
+    en: 'Get 6 ready strategies, validated with the robot',
+    es: 'Gana 6 estrategias listas, validadas con el robot',
+    fr: 'Recevez 6 stratégies prêtes, validées avec le robot',
+    de: '6 fertige Strategien — mit dem Roboter validiert',
+    ja: 'ロボットで検証済みの戦略6本がもらえる',
+  },
+  giftPromoBody: {
+    'pt-BR': 'São regras já montadas para o simulador. Você resgata com um toque no painel — sem começar do zero.',
+    en: 'Pre-built rules for the simulator. Claim with one tap in the dashboard — no starting from scratch.',
+    es: 'Reglas ya armadas para el simulador. Las reclamas con un toque — sin empezar de cero.',
+    fr: 'Des règles déjà prêtes pour le simulateur. À récupérer d’un clic — sans repartir de zéro.',
+    de: 'Fertige Regeln für den Simulator. Einmal antippen — nicht bei null anfangen.',
+    ja: 'シミュレーター用の完成ルール。パネルでタップして受け取る。',
+  },
+  giftPromoPerk1: {
+    'pt-BR': '6 robôs prontos', en: '6 ready robots', es: '6 robots listos', fr: '6 robots prêts', de: '6 fertige Roboter', ja: '6本のロボ',
+  },
+  giftPromoPerk2: {
+    'pt-BR': 'Testadas no simulador', en: 'Simulator-tested', es: 'Probadas en el simulador', fr: 'Testées au simulateur', de: 'Im Simulator geprüft', ja: 'シミュで検証',
+  },
+  giftPromoPerk3: {
+    'pt-BR': 'Resgate com um clique', en: 'One-click claim', es: 'Un clic para reclamar', fr: 'Un clic pour récupérer', de: 'Ein Klick zum Abrufen', ja: 'ワンクリックで受け取り',
+  },
+  giftPromoCta: {
+    'pt-BR': 'Criar conta e ganhar o presente',
+    en: 'Sign up and claim the gift',
+    es: 'Crear cuenta y reclamar el regalo',
+    fr: 'Créer un compte et récupérer le cadeau',
+    de: 'Konto erstellen und Geschenk holen',
+    ja: '登録してプレゼントを受け取る',
+  },
   navWiki: {
     'pt-BR': 'Wiki', en: 'Wiki', es: 'Wiki', fr: 'Wiki', de: 'Wiki', ja: 'Wiki',
   },

@@ -27,6 +27,7 @@ import { presetLabel } from './presetNames';
 import LandingJourney from './components/LandingJourney';
 import LaunchStats from './components/LaunchStats';
 import ReadyStrategies from './components/ReadyStrategies';
+import GiftPromo from './components/GiftPromo';
 import ForWho from './components/ForWho';
 import RegisterCta from './components/RegisterCta';
 import { initAnalytics, trackSignupClick } from './lib/analytics';
@@ -587,6 +588,7 @@ function Landing() {
       <Hero />
       <ComplianceNotice />
       <LaunchStats />
+      <GiftPromo />
       <LandingJourney />
       <ReadyStrategies />
       <section className="proof-band">
