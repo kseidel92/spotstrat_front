@@ -40,7 +40,7 @@ export default function ScratchWizard({ busy, onCreate }) {
       t(`scratchTempo_${tempo}_prompt`),
       t(`scratchMare_${mare}_prompt`),
       t(`scratchExit_${exit}_prompt`),
-      `Saída: Stop ${stop}% e alvo ${target}% a partir da entrada.`,
+      t('scratchPromptExitLine', { stop, target }),
       t('scratchPromptTail'),
     ].join('\n');
   }

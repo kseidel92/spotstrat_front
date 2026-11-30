@@ -24,12 +24,17 @@ button { cursor: pointer; }
 .lang-select select {
   appearance: none;
   border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-soft);
+  background: var(--bg-elevated);
+  color: var(--text);
   border-radius: var(--radius-pill);
-  padding: 7px 28px 7px 12px;
-  font-size: 0.86rem;
+  padding: 8px 30px 8px 12px;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  min-width: 7.5rem;
+  max-width: 11rem;
   cursor: pointer;
+  overflow: visible;
+  text-overflow: ellipsis;
   background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
   background-position: calc(100% - 14px) 55%, calc(100% - 10px) 55%;
   background-size: 4px 4px, 4px 4px;
@@ -1868,6 +1873,8 @@ header.topbar.market-top:has(.market-menu.is-open) {
   .desk .deskbar .desk-menu a { padding: 12px; min-height: 44px; border-radius: var(--radius-sm); }
   .desk-tools { margin-left: 0; flex-direction: column; align-items: stretch; gap: 8px; }
   .desk-tools .desk-logout { width: 100%; min-height: 44px; }
+  .desk-tools .lang-select { display: block; width: 100%; }
+  .desk-tools .lang-select select { width: 100%; max-width: none; min-width: 0; min-height: 44px; font-size: 1rem; }
 }
 @media (max-width: 800px) {
   .landing { --gutter: 16px; }
@@ -1918,15 +1925,24 @@ header.topbar.market-top:has(.market-menu.is-open) {
     grid-row: 1;
     justify-self: end;
   }
-  header.topbar.market-top .lang-select {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-    min-width: 0;
+  header.topbar.market-top .lang-select--header {
+    display: none;
   }
-  header.topbar.market-top .lang-select select {
-    max-width: 100%;
-    padding-right: 26px;
+  .market-menu .menu-lang {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .market-menu .menu-lang .lang-select {
+    display: block;
+    width: 100%;
+  }
+  .market-menu .menu-lang select {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 1rem;
   }
   header.topbar .nav-toggle { display: inline-flex; }
   header.topbar.market-top {
@@ -1941,15 +1957,15 @@ header.topbar.market-top:has(.market-menu.is-open) {
   }
   header.topbar.market-top .brand,
   header.topbar.market-top .topbar-theme,
-  header.topbar.market-top .lang-select {
+  header.topbar.market-top .lang-select--header {
     position: relative;
     z-index: 3;
   }
+  header.topbar.market-top {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
   header.topbar.market-top .topbar-theme {
     grid-column: 3;
-  }
-  header.topbar.market-top .lang-select {
-    grid-column: 4;
   }
   header.topbar.market-top .market-menu {
     display: none;
@@ -1977,11 +1993,7 @@ header.topbar.market-top:has(.market-menu.is-open) {
     border-radius: var(--radius-sm);
   }
   .nav-backdrop { display: block; }
-  .landing .topbar .flags {
-    flex: 1 1 auto;
-    min-width: 72px;
-    overflow-x: auto;
-  }
+  .market-menu .menu-lang { display: block; }
   .landing .flags button, .deskbar .flags button { padding: 6px 8px; }
   .landing .flag-label, .desk .flag-label { display: none; }
   .landing .spec { min-height: 0; }
@@ -1991,9 +2003,11 @@ header.topbar.market-top:has(.market-menu.is-open) {
   .choice-fields input { width: 100%; max-width: 140px; }
   .landing .ideal img, .trial-band img { max-height: 420px; }
 }
+@media (min-width: 1281px) {
+  .market-menu .menu-lang { display: none; }
+}
 @media (max-width: 640px) {
   .landing .topbar .brand { font-size: 18px; }
-  .landing .topbar .flags { min-width: 52px; }
   .landing .topbar .menu { gap: 6px 8px; }
   .landing .topbar .menu a { padding: 6px 8px; font-size: 13px; }
   .landing .stage h1, .landing .hero h1 { font-size: 34px; }

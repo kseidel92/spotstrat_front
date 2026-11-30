@@ -65,14 +65,14 @@ function lngOf(pathname) {
   return LOCALES.some((l) => l.id === part) ? part : null;
 }
 
-function Flags() {
+function Flags({ className = '' }) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const currentId = lngOf(pathname) || i18n.language;
   const current = LOCALES.find((l) => l.id === currentId) || LOCALES[0];
   return (
-    <label className="lang-select">
+    <label className={className ? `lang-select ${className}` : 'lang-select'}>
       <span className="sr-only">{t('langLabel')}</span>
       <select
         value={current.id}
@@ -110,7 +110,7 @@ function isHomePath(pathname, lng) {
   return pathname === `/${lng}` || pathname === `/${lng}/`;
 }
 
-function MarketTop({ cta = true }) {
+function MarketTop() {
   const { t } = useTranslation();
   const { lng } = useParams();
   const { pathname, hash } = useLocation();
@@ -120,7 +120,6 @@ function MarketTop({ cta = true }) {
   const wikiTo = `/${lng}/wiki`;
   const pricesTo = `/${lng}/precos`;
   const loginTo = `/${lng}/login`;
-  const registerTo = `/${lng}/register`;
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname, hash]);
@@ -169,21 +168,12 @@ function MarketTop({ cta = true }) {
         <Link to={wikiTo} aria-current={pathActive(pathname, wikiTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navWiki')}</Link>
         <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
         <Link to={loginTo} aria-current={pathActive(pathname, loginTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('enter')}</Link>
-        {cta && (
-          <Link
-            className="solid"
-            to={registerTo}
-            aria-current={pathActive(pathname, registerTo, { end: true }) ? 'page' : undefined}
-            data-cta="signup"
-            data-cta-placement="nav"
-            onClick={() => { setMenuOpen(false); trackSignupClick('nav'); }}
-          >
-            {t('lCta')}
-          </Link>
-        )}
+        <div className="menu-lang">
+          <Flags />
+        </div>
       </nav>
       <ThemeToggle className="topbar-theme" />
-      <Flags />
+      <Flags className="lang-select--header" />
       {menuOpen && <button type="button" className="nav-backdrop" aria-label={t('navClose')} onClick={() => setMenuOpen(false)} />}
     </header>
   );
@@ -1038,19 +1028,28 @@ function ForgotPassword() {
   const [err, setErr] = useState('');
   const [forgot, { isLoading: sending }] = useForgotMutation();
   const [resetPassword, { isLoading: saving }] = useResetPasswordMutation();
+  const [forgotResendSec, setForgotResendSec] = useState(0);
   const emailBad = email.length > 0 && !EMAIL_RE.test(email.trim());
+
+  useEffect(() => {
+    if (forgotResendSec <= 0) return undefined;
+    const id = window.setInterval(() => setForgotResendSec((s) => Math.max(0, s - 1)), 1000);
+    return () => window.clearInterval(id);
+  }, [forgotResendSec]);
   const mismatch = password2.length > 0 && password !== password2;
   const strength = passwordStrength(password);
   const strengthKey = { weak: 'pwWeak', medium: 'pwMedium', strong: 'pwStrong' };
   const strengthValue = { weak: 1, medium: 2, strong: 3 };
 
   async function askCode(e) {
-    e.preventDefault();
+    if (e?.preventDefault) e.preventDefault();
+    if (forgotResendSec > 0) return;
     setErr('');
     if (!EMAIL_RE.test(email.trim())) return;
     try {
       await forgot({ email: email.trim(), locale: lng }).unwrap();
       setSent(true);
+      setForgotResendSec(30);
     } catch (error) { setErr(errText(error, t)); }
   }
 
@@ -1182,7 +1181,9 @@ function ForgotPassword() {
           {saving && <span className={auth.spin} aria-hidden="true" />}
           {saving ? t('forgotSaving') : t('forgotSave')}
         </button>
-        <button className={auth.ghost} type="button" disabled={sending} onClick={askCode}>{t('resendEmail')}</button>
+        <button className={auth.ghost} type="button" disabled={sending || forgotResendSec > 0} onClick={askCode}>
+          {forgotResendSec > 0 ? t('resendWait', { s: forgotResendSec }) : t('resendEmail')}
+        </button>
         <p className={auth.alt}><Link to={`/${lng}/login`}>{t('backLogin')}</Link></p>
       </form>
     </AuthScreen>
@@ -1205,7 +1206,7 @@ function Verify() {
   const [resend, { isLoading: resending }] = useResendMutation();
   const { data } = useMeQuery(undefined, { skip: !token });
   const swapping = useRef(false);
-  const [resendSec, setResendSec] = useState(0);
+  const [resendSec, setResendSec] = useState(30);
   const [resendOk, setResendOk] = useState(false);
 
   useEffect(() => {
@@ -1247,17 +1248,30 @@ function Verify() {
     setResendOk(false);
     try {
       const res = await resend({ channel }).unwrap();
-      setCodes((prev) => ({ ...(prev || {}), emailCode: res.code }));
+      if (res.code) setCodes((prev) => ({ ...(prev || {}), emailCode: res.code }));
       setResendOk(true);
-      setResendSec(60);
+      setResendSec(30);
     } catch (error) { setErr(errText(error, t)); }
   }
+  if (!token) {
+    return (
+      <AuthScreen>
+        <div className={auth.form}>
+          <h1 className={auth.title}>{t('verifyT')}</h1>
+          <p className={auth.lead}>{t('verifyNeedLogin')}</p>
+          <Link className={auth.submit} to={`/${lng}/login`} style={{ textAlign: 'center', textDecoration: 'none' }}>{t('loginT')}</Link>
+        </div>
+      </AuthScreen>
+    );
+  }
+
   return (
     <AuthScreen>
       <form className={auth.form} onSubmit={confirm}>
         <h1 className={auth.title}>{t('verifyT')}</h1>
         <p className={auth.lead}>{t('verifyLead')}</p>
         <p className={auth.hint}>{t('verifySpam')}</p>
+        <p className={auth.hint}>{t('verifyExpiry')}</p>
         {codes?.emailCode && (
           <div className={auth.codes}>
             <div>{t('localNote')}</div>

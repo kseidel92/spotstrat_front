@@ -60,6 +60,15 @@ function Tip({ text }) {
   );
 }
 
+/** Rótulos do brief — sempre PT: parsers da API (llm/sandbox) reconhecem Entrada:/Fontes:/Lista:/Saída:. */
+const BRIEF_LABEL = {
+  lead: 'Brief.',
+  name: 'Nome:',
+  entry: 'Entrada:',
+  sources: 'Fontes:',
+  exit: 'Saída:',
+};
+
 function briefOf(guide, t) {
   const sourceText = {
     candles: t('guideBriefCandles'),
@@ -67,20 +76,20 @@ function briefOf(guide, t) {
     book: t('guideBriefBook'),
     ema: t('guideBriefEma'),
   };
-  const exit = (guide.exitKind === 'numbers' || guide.exitKind === 'ai')
-    ? `Stop ${guide.stop}% e alvo ${guide.target}% a partir da entrada.`
+  const exitBody = (guide.exitKind === 'numbers' || guide.exitKind === 'ai')
+    ? t('guideBriefExitNums', { stop: guide.stop, target: guide.target })
     : guide.exitText.trim();
   const list = guide.timing === 'confirm'
-    ? `Lista: ${guide.timingText.trim() || t('guideBriefTimingConfirm')}`
-    : 'Lista: não grava preço. A compra acontece no próprio gatilho.';
+    ? t('guideBriefListConfirm', { detail: guide.timingText.trim() || t('guideBriefTimingConfirm') })
+    : t('guideBriefListNow');
   const fontes = guide.sources.map((id) => sourceText[id] || id).filter(Boolean).join('; ');
   return [
-    'Brief.',
-    guide.name.trim() ? `Nome: ${guide.name.trim()}` : '',
-    `Entrada: ${guide.entry.trim()}`,
-    `Fontes: ${fontes}.`,
+    BRIEF_LABEL.lead,
+    guide.name.trim() ? `${BRIEF_LABEL.name} ${guide.name.trim()}` : '',
+    `${BRIEF_LABEL.entry} ${guide.entry.trim()}`,
+    `${BRIEF_LABEL.sources} ${fontes}.`,
     list,
-    `Saída: ${exit}`,
+    `${BRIEF_LABEL.exit} ${exitBody}`,
   ].filter(Boolean).join('\n');
 }
 
