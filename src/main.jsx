@@ -244,8 +244,8 @@ function SessionBoot({ children }) {
       if (!cancel && data?.accessToken) {
         dispatch(setSession({ token: data.accessToken, user: data.user, remember: rememberOn() }));
       }
-    }).catch(() => {
-      if (!cancel) dispatch(setApiOnline(false));
+    }).catch((err) => {
+      if (!cancel && err?.name !== 'AbortError') dispatch(setApiOnline(false));
     }).finally(() => {
       clearTimeout(timer);
       if (!cancel) setReady(true);

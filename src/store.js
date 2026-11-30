@@ -48,7 +48,7 @@ const authSlice = createSlice({
 export const { setSession, clearSession } = authSlice.actions;
 
 const apiRoot = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
-const FETCH_MS = 8000;
+const FETCH_MS = 20000;
 
 function withTimeoutSignal(extra) {
   const outer = extra?.signal;
@@ -301,7 +301,6 @@ export async function connectStream() {
   try {
     socket = new WebSocket(streamUrl);
   } catch {
-    store.dispatch({ type: 'desk/setApiOnline', payload: false });
     scheduleReconnect(mine);
     return;
   }
@@ -313,10 +312,9 @@ export async function connectStream() {
     try { store.dispatch(ingest(JSON.parse(ev.data))); } catch { /* ignore */ }
   };
   socket.onerror = () => {
-    store.dispatch({ type: 'desk/setApiOnline', payload: false });
+    scheduleReconnect(mine);
   };
   socket.onclose = () => {
-    store.dispatch({ type: 'desk/setApiOnline', payload: false });
     scheduleReconnect(mine);
   };
 }

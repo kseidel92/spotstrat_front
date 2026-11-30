@@ -21,11 +21,11 @@
   "rewrites": [
     {
       "source": "/v1/:path*",
-      "destination": "https://cloud-nine-gilt.vercel.app/v1/:path*"
+      "destination": "https://api.spotstrat.com/v1/:path*"
     },
     {
       "source": "/relay/:path*",
-      "destination": "https://cloud-nine-gilt.vercel.app/:path*"
+      "destination": "https://api.spotstrat.com/relay/:path*"
     },
     {
       "source": "/((?!.*\\.).*)",
