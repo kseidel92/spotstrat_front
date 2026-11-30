@@ -10,6 +10,7 @@ const ITEMS = [
   ['faq6q', 'faq6a'],
   ['faq7q', 'faq7a'],
   ['faq8q', 'faq8a'],
+  ['faq9q', 'faq9a'],
 ];
 
 export default function Faq({ band = false }) {

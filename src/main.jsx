@@ -413,6 +413,11 @@ function ShieldNote() {
         <div>
           <h2 id="shield-title">{t('shieldT')}</h2>
           <p>{t('shieldB')}</p>
+          <ul className="shield-points">
+            <li><strong>{t('liveDoT')}</strong>{t('liveDo')}</li>
+            <li><strong>{t('liveYouT')}</strong>{t('liveYou')}</li>
+            <li><strong>{t('liveKeyT')}</strong>{t('liveKey')}</li>
+          </ul>
           <p className="shield-line">{t('shieldLine')}</p>
         </div>
       </div>
