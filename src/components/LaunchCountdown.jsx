@@ -8,6 +8,8 @@ export const LAUNCH_AT = Date.UTC(2026, 11, 3, 18, 0, 0);
 
 /** Compras (plano / produção) só depois do lançamento, salvo API com vendas liberadas. */
 export function salesOpen(now = Date.now(), { apiSalesOpen } = {}) {
+  if (import.meta.env.VITE_SALES_OPEN === 'false') return false;
+  if (apiSalesOpen === false) return false;
   if (apiSalesOpen === true) return true;
   if (import.meta.env.VITE_SALES_OPEN === 'true') return true;
   return now >= LAUNCH_AT;

@@ -36,6 +36,8 @@ import HelpWidget from './components/HelpWidget';
 import Seo from './components/Seo';
 import LabPage from './components/Lab';
 import { useCanBuySales } from './components/LaunchCountdown';
+import ComplianceNotice from './components/ComplianceNotice';
+import { ADS_COMPLIANCE_MODE } from './config/adsCompliance';
 import UserTestimonials from './components/UserTestimonials';
 import Faq from './components/Faq';
 import { ConfirmProvider, useConfirm } from './confirm';
@@ -358,6 +360,17 @@ function SiteFooter() {
   return (
     <footer className="site">
       <p className="risk-banner">{copy('footerRisk')}</p>
+      {ADS_COMPLIANCE_MODE && (
+        <div className="foot-compliance" role="note">
+          <p className="foot-compliance-title">{copy('complianceTitle')}</p>
+          <ul>
+            <li>{copy('compliance1')}</li>
+            <li>{copy('compliance2')}</li>
+            <li>{copy('compliance3')}</li>
+            <li>{copy('compliance4')}</li>
+          </ul>
+        </div>
+      )}
       <div className="foot-brand">
         <Link className="brand" to={home} onClick={open(home)} aria-label="SpotStrat">
           <BrandLogo height={32} />
@@ -391,6 +404,7 @@ function SiteFooter() {
 
 function ShieldNote() {
   const { t } = useTranslation();
+  if (ADS_COMPLIANCE_MODE) return null;
   return (
     <section id="seguranca" className="shield-band" aria-labelledby="shield-title">
       <div className="shield">
@@ -528,7 +542,8 @@ function AlertVisual({ src, alt }) {
 
 function PathShow() {
   const { t } = useTranslation();
-  const steps = 5;
+  const steps = ADS_COMPLIANCE_MODE ? 3 : 5;
+  const pathIndex = ADS_COMPLIANCE_MODE ? [0, 1, 3] : [0, 1, 2, 3, 4];
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   useEffect(() => {
@@ -540,8 +555,8 @@ function PathShow() {
     <section className="path" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="path-copy">
         <div className="path-text">
-          <h2>{t(`path${i + 1}t`)}</h2>
-          <p className="lede">{t(`path${i + 1}`)}</p>
+          <h2>{t(`path${pathIndex[i] + 1}t`)}</h2>
+          <p className="lede">{t(`path${pathIndex[i] + 1}`)}</p>
         </div>
         <div className="path-nav">
           <button type="button" onClick={() => setI((n) => (n + steps - 1) % steps)} aria-label="prev">‹</button>
@@ -552,11 +567,11 @@ function PathShow() {
         </div>
       </div>
       <div className="path-visual">
-        {i === 0 && <img className="path-shot frame" src={deskShot} alt={t('path1t')} />}
-        {i === 1 && <CandleChart title={t('chartEngulf')} bars={ENGULF_BARS} mark={6} markPrev={5} showEma={false} />}
-        {i === 2 && <img className="path-shot frame" src={tradesShot} alt={t('path3t')} />}
-        {i === 3 && <AlertVisual src={alertShot} alt={t('path4t')} />}
-        {i === 4 && <img className="path-shot frame" src={deskShot} alt={t('path5t')} />}
+        {pathIndex[i] === 0 && <img className="path-shot frame" src={deskShot} alt={t('path1t')} />}
+        {pathIndex[i] === 1 && <CandleChart title={t('chartEngulf')} bars={ENGULF_BARS} mark={6} markPrev={5} showEma={false} />}
+        {pathIndex[i] === 2 && <img className="path-shot frame" src={tradesShot} alt={t('path3t')} />}
+        {pathIndex[i] === 3 && <AlertVisual src={alertShot} alt={t('path4t')} />}
+        {pathIndex[i] === 4 && <img className="path-shot frame" src={deskShot} alt={t('path5t')} />}
       </div>
     </section>
   );
@@ -570,6 +585,7 @@ function Landing() {
     <div className="landing landing-v2">
       <MarketTop />
       <Hero />
+      <ComplianceNotice />
       <LaunchStats />
       <LandingJourney />
       <ReadyStrategies />
@@ -2614,7 +2630,9 @@ function StrategyPage() {
       <Link className="strategy-back" to={`/${lng}/app`}>{t('back')}</Link>
       <div className="strategy-head">
         <h1>{presetLabel(data?.strategy?.name, lng)}</h1>
-        <Link className="strategy-prod" to={`/${lng}/app/strategies/${id}/producao`}>{t('toProd')}</Link>
+        {!ADS_COMPLIANCE_MODE && (
+          <Link className="strategy-prod" to={`/${lng}/app/strategies/${id}/producao`}>{t('toProd')}</Link>
+        )}
       </div>
       {ex?.thesis && <p className="strategy-thesis">{ex.thesis}</p>}
       <article className="panel composer-top" style={{ marginTop: 12 }}>

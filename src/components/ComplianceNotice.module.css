@@ -1,0 +1,27 @@
+.wrap {
+  padding: 28px max(var(--gutter), calc((100% - var(--page)) / 2));
+  background: var(--bg-elevated);
+  border-block: 1px solid var(--border);
+}
+
+.inner {
+  max-width: var(--page);
+  margin: 0 auto;
+}
+
+.wrap h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.wrap ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+}
+
+.wrap li + li {
+  margin-top: 8px;
+}

@@ -2380,7 +2380,31 @@ header.topbar.market-top:has(.market-menu.is-open) {
   background: var(--bg);
   color: var(--text-muted);
 }
-.landing footer.site .risk-banner {
+.landing footer.site .foot-compliance {
+  max-width: var(--page);
+  margin: 0 auto 20px;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.foot-compliance-title {
+  margin: 0 0 10px;
+  font-weight: 650;
+  color: var(--text);
+}
+.foot-compliance ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+.foot-compliance li + li {
+  margin-top: 6px;
+}
+
+.risk-banner {
   grid-column: 1 / -1;
   margin: 0 0 8px;
   padding: 14px 16px;

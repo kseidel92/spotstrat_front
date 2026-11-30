@@ -2,6 +2,8 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { testimonialsByLocale } from './i18n/testimonialsCopy.js';
 import { landingByLocale } from './i18n/landingCopy.js';
+import { ADS_COMPLIANCE_MODE } from './config/adsCompliance.js';
+import { adsOverrides } from './i18n/adsComplianceOverrides.js';
 
 export const LOCALES = [
   { id: 'pt-BR', flag: '🇧🇷', label: 'PT' },
@@ -3871,6 +3873,14 @@ Object.assign(esMX, landingByLocale.es);
 Object.assign(fr, testimonialsByLocale.fr, landingByLocale.fr);
 Object.assign(de, testimonialsByLocale.de, landingByLocale.de);
 Object.assign(ja, testimonialsByLocale.ja, landingByLocale.ja);
+
+if (ADS_COMPLIANCE_MODE) {
+  const packs = { 'pt-BR': ptBR, en, es, 'es-MX': esMX, fr, de, ja };
+  for (const [locale, overrides] of Object.entries(adsOverrides)) {
+    const pack = packs[locale];
+    if (pack && overrides) Object.assign(pack, overrides);
+  }
+}
 
 function localeFromPath() {
   if (typeof window === 'undefined') return null;
