@@ -359,7 +359,6 @@ function SiteFooter() {
   const copy = (key) => t(key, lng ? { lng } : undefined);
   return (
     <footer className="site">
-      <p className="risk-banner">{copy('footerRisk')}</p>
       {ADS_COMPLIANCE_MODE && (
         <div className="foot-compliance" role="note">
           <p className="foot-compliance-title">{copy('complianceTitle')}</p>
