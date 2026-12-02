@@ -118,22 +118,6 @@
   line-height: 1.45;
 }
 
-.proof {
-  margin: 10px 0 0;
-  color: var(--text-soft);
-  font-size: 0.95rem;
-  line-height: 1.45;
-  font-weight: 550;
-}
-
-.launch {
-  margin: 4px 0 0;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  line-height: 1.45;
-}
-
 .secondary {
   display: inline-flex;
   align-items: center;
@@ -162,7 +146,7 @@
 
 .rail {
   list-style: none;
-  margin: 20px 0 0;
+  margin: 22px 0 0;
   padding: 0;
   width: 100%;
   max-width: 22rem;

@@ -1,5 +1,5 @@
 .wrap {
-  padding: 0 max(var(--gutter), calc((100% - var(--page)) / 2)) 8px;
+  padding: 20px max(var(--gutter), calc((100% - var(--page)) / 2)) 12px;
 }
 
 .box {

@@ -28,26 +28,11 @@
 }
 
 .lede {
-  margin: 0 0 14px;
+  margin: 0;
   color: var(--text-soft);
   font-size: 1rem;
   line-height: 1.55;
   max-width: 52ch;
-}
-
-.proof {
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
-  background: var(--accent-soft);
-  color: var(--text);
-  font-size: 0.82rem;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  max-width: min(100%, 42rem);
 }
 
 .stage {

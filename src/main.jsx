@@ -25,7 +25,6 @@ import authPanel from './components/img_3.jpg';
 import Hero from './components/Hero';
 import { presetLabel } from './presetNames';
 import LandingJourney from './components/LandingJourney';
-import LaunchStats from './components/LaunchStats';
 import ReadyStrategies from './components/ReadyStrategies';
 import GiftPromo from './components/GiftPromo';
 import ForWho from './components/ForWho';
@@ -587,7 +586,6 @@ function Landing() {
       <MarketTop />
       <Hero />
       <ComplianceNotice />
-      <LaunchStats />
       <GiftPromo />
       <LandingJourney />
       <ReadyStrategies />
