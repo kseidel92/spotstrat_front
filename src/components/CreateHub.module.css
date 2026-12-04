@@ -41,6 +41,7 @@
   background: var(--bg-elevated);
   color: inherit;
   cursor: pointer;
+  text-decoration: none;
   box-shadow: var(--shadow-soft);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
@@ -191,6 +192,8 @@
 }
 
 .cta {
+  display: inline-flex;
+  align-items: center;
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--accent-contrast);
@@ -198,6 +201,7 @@
   padding: 13px 22px;
   font-weight: 650;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .cta:disabled { opacity: 0.55; cursor: default; }

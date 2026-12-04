@@ -576,6 +576,66 @@ function PathShow() {
   );
 }
 
+function LandingCreateHub() {
+  const { t } = useTranslation();
+  const { lng } = useParams();
+  const token = useSelector((s) => s.auth.token);
+  const to = token ? `/${lng}/app/precos` : `/${lng}/register`;
+  const onGo = () => {
+    if (!token) trackSignupClick('create-hub');
+  };
+  const paths = [
+    { id: 'scratch', badge: 'rec', title: t('hubPathScratchT'), body: t('hubPathScratchB') },
+    { id: 'steps', badge: null, title: t('hubPathStepsT'), body: t('hubPathStepsB') },
+    { id: 'prompt', badge: 'adv', title: t('hubPathPromptT'), body: t('hubPathPromptB') },
+  ];
+  return (
+    <section className="band landing-create" id="criar">
+      <div className={hubCss.page}>
+        <div className={hubCss.intro}>
+          <h2>{t('hubT')}</h2>
+          <p>{t('hubL')}</p>
+        </div>
+        <div className={hubCss.paths}>
+          {paths.map((item) => (
+            <Link
+              key={item.id}
+              className={`${hubCss.path} ${item.id === 'scratch' ? hubCss.on : ''}`}
+              to={to}
+              onClick={onGo}
+            >
+              <span className={hubCss.icon}><PathIcon kind={item.id} /></span>
+              <span className={hubCss.copy}>
+                <strong>{item.title}</strong>
+                <span>{item.body}</span>
+              </span>
+              {item.badge === 'rec' && <span className={`${hubCss.badge} ${hubCss.badgeRec}`}>{t('hubBadgeRec')}</span>}
+              {item.badge === 'adv' && <span className={`${hubCss.badge} ${hubCss.badgeAdv}`}>{t('hubBadgeAdv')}</span>}
+            </Link>
+          ))}
+        </div>
+        <aside className={hubCss.labNudge} aria-label={t('hubLabAria')}>
+          <span className={hubCss.labIcon} aria-hidden="true">
+            <LabNudgeIcon />
+          </span>
+          <div className={hubCss.labCopy}>
+            <p className={hubCss.labKicker}>{t('hubLabKicker')}</p>
+            <p className={hubCss.labBody}>{t('hubLabBody')}</p>
+          </div>
+          <Link className={hubCss.labLink} to={to} onClick={onGo}>
+            {t('hubLabCta')}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </aside>
+        <div className={hubCss.ctaRow}>
+          <Link className={hubCss.cta} to={to} onClick={onGo}>{t('hubStart')}</Link>
+          <p className={hubCss.hint}>{t('hubHint')}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Landing() {
   useLang();
   const { t } = useTranslation();
@@ -593,7 +653,7 @@ function Landing() {
       </section>
       <ShieldNote />
       <ForWho />
-      <PricesBody startPath="landing" showFaq={false} embedded />
+      <LandingCreateHub />
       <Faq band />
       <section className="trial-band">
         <div>
@@ -2806,7 +2866,6 @@ function statusLabel(user, t) {
 function PlanPicker({ showBody = true, startPath = 'checkout' }) {
   const { t } = useTranslation();
   const { lng } = useParams();
-  const token = useSelector((s) => s.auth.token);
   const { data } = usePlansQuery();
   const canBuy = useCanBuySales();
   const { isSuccess: salesKnown } = useConfigQuery();
@@ -2826,12 +2885,10 @@ function PlanPicker({ showBody = true, startPath = 'checkout' }) {
           {terms.map((term) => {
             const quote = term.paper;
             const label = term.months === 12 ? t('termYear') : term.months === 1 ? t('termMonth') : t('termMonths', { n: term.months });
-            const to = startPath === 'landing'
-              ? (token ? `/${lng}/app/precos` : `/${lng}/register`)
-              : startPath === 'register'
-                ? `/${lng}/register`
-                : `/${lng}/app/checkout?tier=${tier}&months=${term.months}`;
-            if (salesKnown && !canBuy && startPath === 'checkout') {
+            const to = startPath === 'register'
+              ? `/${lng}/register`
+              : `/${lng}/app/checkout?tier=${tier}&months=${term.months}`;
+            if (salesKnown && !canBuy && startPath !== 'register') {
               return (
                 <button key={term.months} type="button" className="term term-locked" disabled aria-disabled="true">
                   <strong>{label}</strong>
@@ -2842,12 +2899,7 @@ function PlanPicker({ showBody = true, startPath = 'checkout' }) {
               );
             }
             return (
-              <Link
-                key={term.months}
-                className="term"
-                to={to}
-                onClick={to.endsWith('/register') ? () => trackSignupClick('prices') : undefined}
-              >
+              <Link key={term.months} className="term" to={to}>
                 <strong>{label}</strong>
                 <span>{localMoney(lng, quote.monthly)} {t('perMonth')}</span>
                 <b>{localMoney(lng, quote.total)}</b>
@@ -3509,18 +3561,16 @@ function Info() {
   );
 }
 
-function PricesBody({ showCta = false, showFaq = true, startPath, embedded = false }) {
+function PricesBody({ showCta = false }) {
   const { t } = useTranslation();
   const { lng } = useParams();
   const plans = [
     { key: 'paper', amount: 97, title: t('planPaper') },
   ];
-  const Title = embedded ? 'h2' : 'h1';
-  const path = startPath || (showCta ? 'register' : 'checkout');
   return (
-    <section className="band prices" id={embedded ? 'precos' : undefined}>
+    <section className="band prices">
       <p className="kicker">{t('pricesNav')}</p>
-      <Title>{t('pricesT')}</Title>
+      <h1>{t('pricesT')}</h1>
       <div className="price-split">
         <p><strong>{t('planIncludedLead')}</strong> {t('planIncludedBody')}</p>
         <p className="mono dim">{t('cancelAnytime')}</p>
@@ -3541,9 +3591,9 @@ function PricesBody({ showCta = false, showFaq = true, startPath, embedded = fal
           </article>
         ))}
       </div>
-      <PlanPicker showBody={false} startPath={path} />
+      <PlanPicker showBody={false} startPath={showCta ? 'register' : 'checkout'} />
       {lng !== 'pt-BR' && <p className="mono dim">{t('planFx')}</p>}
-      {showFaq && <Faq />}
+      <Faq />
     </section>
   );
 }
