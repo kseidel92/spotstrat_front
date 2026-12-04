@@ -908,6 +908,7 @@ function Register() {
 
 function routeForDesk(lng, user) {
   if (!user || user.desk === 'unverified' || user.desk === 'locked') return `/${lng}/verify`;
+  if (user.desk === 'expired') return `/${lng}/app/criar`;
   return deskAllowed(user) ? `/${lng}/app` : `/${lng}/app/account`;
 }
 
@@ -1459,11 +1460,19 @@ function RequireDesk({ allowExpired = false }) {
 function DeskGateOutlet() {
   const { t } = useTranslation();
   const { lng } = useParams();
+  const location = useLocation();
   const { data, isLoading } = useMeQuery();
   const user = data?.user;
   if (isLoading && !user) return <BootSplash compact />;
   if (user?.desk === 'unverified' || user?.desk === 'locked') {
     return <Navigate to={`/${lng}/verify`} replace />;
+  }
+  if (user?.desk === 'expired') {
+    const onCreate = /\/criar\/?$/.test(location.pathname);
+    if (!onCreate) {
+      return <Navigate to={`/${lng}/app/criar`} replace state={{ planRequired: true }} />;
+    }
+    return <Outlet />;
   }
   if (!deskAllowed(user)) {
     return (
@@ -2280,10 +2289,53 @@ function LabNudgeIcon() {
   );
 }
 
+function PlanRequiredDialog({ open, onClose }) {
+  const { t } = useTranslation();
+  const { lng } = useParams();
+  const cardRef = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    cardRef.current?.focus();
+    const onKey = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="plan-need-back" role="presentation" onMouseDown={onClose}>
+      <div
+        ref={cardRef}
+        className="plan-need-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="plan-need-title"
+        tabIndex={-1}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="plan-need-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="5" y="11" width="14" height="9" rx="2" />
+            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          </svg>
+        </div>
+        <h2 id="plan-need-title">{t('planNeedTitle')}</h2>
+        <p>{t('planNeedBody')}</p>
+        <div className="plan-need-actions">
+          <button className="ghost" type="button" onClick={onClose}>{t('planNeedLater')}</button>
+          <Link className="solid" to={`/${lng}/app/precos`}>{t('planNeedCta')}</Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DeskHome() {
   const { t, i18n } = useTranslation();
   const { lng } = useParams();
   const nav = useNavigate();
+  const loc = useLocation();
   const [path, setPath] = useState('scratch');
   const [phase, setPhase] = useState('hub');
   const [exitMode, setExitMode] = useState('history');
@@ -2307,6 +2359,13 @@ function DeskHome() {
   const [sendPrompt, { isLoading }] = usePromptMutation();
   const me = useMeQuery();
   const job = useJobQuery(jobId, { skip: !jobId, pollingInterval: jobId ? 700 : 0 });
+  const planLocked = me.data?.user?.desk === 'expired';
+  const [planOpen, setPlanOpen] = useState(false);
+  useEffect(() => {
+    if (!loc.state?.planRequired) return;
+    setPlanOpen(true);
+    nav(`/${lng}/app/criar`, { replace: true, state: {} });
+  }, [loc.state, lng, nav]);
   const busy = isLoading || !!jobId;
   const trialUser = me.data?.user;
   const trialLimit = trialUser?.desk === 'trial' ? Number(trialUser.promptLimit || 10) : null;
@@ -2406,6 +2465,10 @@ function DeskHome() {
   }
 
   function startPath() {
+    if (planLocked) {
+      setPlanOpen(true);
+      return;
+    }
     resetJobState();
     setPhase(path);
   }
@@ -2452,7 +2515,10 @@ function DeskHome() {
               aria-checked={path === item.id}
               aria-labelledby={`hub-path-${item.id}`}
               className={`${hubCss.path} ${path === item.id ? hubCss.on : ''}`}
-              onClick={() => setPath(item.id)}
+              onClick={() => {
+                setPath(item.id);
+                if (planLocked) setPlanOpen(true);
+              }}
             >
               <span className={hubCss.icon}><PathIcon kind={item.id} /></span>
               <span className={hubCss.copy}>
@@ -2472,15 +2538,23 @@ function DeskHome() {
             <p className={hubCss.labKicker}>{t('hubLabKicker')}</p>
             <p className={hubCss.labBody}>{t('hubLabBody')}</p>
           </div>
-          <Link className={hubCss.labLink} to={`/${lng}/app/laboratorio`}>
-            {t('hubLabCta')}
-            <span aria-hidden="true">→</span>
-          </Link>
+          {planLocked ? (
+            <button className={hubCss.labLink} type="button" onClick={() => setPlanOpen(true)}>
+              {t('hubLabCta')}
+              <span aria-hidden="true">→</span>
+            </button>
+          ) : (
+            <Link className={hubCss.labLink} to={`/${lng}/app/laboratorio`}>
+              {t('hubLabCta')}
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </aside>
         <div className={hubCss.ctaRow}>
           <button className={hubCss.cta} type="button" onClick={startPath}>{t('hubStart')}</button>
           <p className={hubCss.hint}>{t(hubHintKey)}</p>
         </div>
+        <PlanRequiredDialog open={planOpen} onClose={() => setPlanOpen(false)} />
       </div>
     );
   }
