@@ -593,6 +593,7 @@ function Landing() {
       </section>
       <ShieldNote />
       <ForWho />
+      <PricesBody startPath="landing" showFaq={false} embedded />
       <Faq band />
       <section className="trial-band">
         <div>
@@ -2805,6 +2806,7 @@ function statusLabel(user, t) {
 function PlanPicker({ showBody = true, startPath = 'checkout' }) {
   const { t } = useTranslation();
   const { lng } = useParams();
+  const token = useSelector((s) => s.auth.token);
   const { data } = usePlansQuery();
   const canBuy = useCanBuySales();
   const { isSuccess: salesKnown } = useConfigQuery();
@@ -2824,10 +2826,12 @@ function PlanPicker({ showBody = true, startPath = 'checkout' }) {
           {terms.map((term) => {
             const quote = term.paper;
             const label = term.months === 12 ? t('termYear') : term.months === 1 ? t('termMonth') : t('termMonths', { n: term.months });
-            const to = startPath === 'register'
-              ? `/${lng}/register`
-              : `/${lng}/app/checkout?tier=${tier}&months=${term.months}`;
-            if (salesKnown && !canBuy && startPath !== 'register') {
+            const to = startPath === 'landing'
+              ? (token ? `/${lng}/app/precos` : `/${lng}/register`)
+              : startPath === 'register'
+                ? `/${lng}/register`
+                : `/${lng}/app/checkout?tier=${tier}&months=${term.months}`;
+            if (salesKnown && !canBuy && startPath === 'checkout') {
               return (
                 <button key={term.months} type="button" className="term term-locked" disabled aria-disabled="true">
                   <strong>{label}</strong>
@@ -2838,7 +2842,12 @@ function PlanPicker({ showBody = true, startPath = 'checkout' }) {
               );
             }
             return (
-              <Link key={term.months} className="term" to={to}>
+              <Link
+                key={term.months}
+                className="term"
+                to={to}
+                onClick={to.endsWith('/register') ? () => trackSignupClick('prices') : undefined}
+              >
                 <strong>{label}</strong>
                 <span>{localMoney(lng, quote.monthly)} {t('perMonth')}</span>
                 <b>{localMoney(lng, quote.total)}</b>
@@ -3500,16 +3509,18 @@ function Info() {
   );
 }
 
-function PricesBody({ showCta = false }) {
+function PricesBody({ showCta = false, showFaq = true, startPath, embedded = false }) {
   const { t } = useTranslation();
   const { lng } = useParams();
   const plans = [
     { key: 'paper', amount: 97, title: t('planPaper') },
   ];
+  const Title = embedded ? 'h2' : 'h1';
+  const path = startPath || (showCta ? 'register' : 'checkout');
   return (
-    <section className="band prices">
+    <section className="band prices" id={embedded ? 'precos' : undefined}>
       <p className="kicker">{t('pricesNav')}</p>
-      <h1>{t('pricesT')}</h1>
+      <Title>{t('pricesT')}</Title>
       <div className="price-split">
         <p><strong>{t('planIncludedLead')}</strong> {t('planIncludedBody')}</p>
         <p className="mono dim">{t('cancelAnytime')}</p>
@@ -3530,9 +3541,9 @@ function PricesBody({ showCta = false }) {
           </article>
         ))}
       </div>
-      <PlanPicker showBody={false} startPath={showCta ? 'register' : 'checkout'} />
+      <PlanPicker showBody={false} startPath={path} />
       {lng !== 'pt-BR' && <p className="mono dim">{t('planFx')}</p>}
-      <Faq />
+      {showFaq && <Faq />}
     </section>
   );
 }
