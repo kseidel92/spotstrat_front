@@ -1,5 +1,12 @@
 const GA_ID = String(import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim();
 const META_ID = String(import.meta.env.VITE_META_PIXEL_ID || '').trim();
+/** Google Ads tag + conversão "Visualização de página" (conta 2122461543). */
+const GOOGLE_ADS_ID = String(
+  import.meta.env.VITE_GOOGLE_ADS_ID || 'AW-10942011234',
+).trim();
+const GOOGLE_ADS_PAGE_VIEW_SEND_TO = String(
+  import.meta.env.VITE_GOOGLE_ADS_PAGE_VIEW_SEND_TO || 'AW-10942011234/7DMrCL-J2MoDEOKux-Eo',
+).trim();
 
 function dataLayer() {
   window.dataLayer = window.dataLayer || [];
@@ -17,15 +24,34 @@ function loadScript(src, attrs = {}) {
   document.head.appendChild(el);
 }
 
-function initGa() {
-  if (!GA_ID || window.gtag) return;
+function ensureGtagBootstrap() {
+  if (typeof window === 'undefined') return false;
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    window.dataLayer.push(arguments);
-  };
-  window.gtag('js', new Date());
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+  }
+  return true;
+}
+
+function loadGtagJs(primaryMeasurementId) {
+  if (!primaryMeasurementId) return;
+  loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryMeasurementId)}`);
+}
+
+function initGa() {
+  if (!GA_ID || !ensureGtagBootstrap()) return;
   window.gtag('config', GA_ID, { anonymize_ip: true });
-  loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`);
+}
+
+function initGoogleAds() {
+  if (!GOOGLE_ADS_ID || !ensureGtagBootstrap()) return;
+  window.gtag('config', GOOGLE_ADS_ID);
+  if (GOOGLE_ADS_PAGE_VIEW_SEND_TO) {
+    window.gtag('event', 'conversion', { send_to: GOOGLE_ADS_PAGE_VIEW_SEND_TO });
+  }
 }
 
 function initMeta() {
@@ -48,7 +74,13 @@ function initMeta() {
 export function initAnalytics() {
   if (typeof window === 'undefined') return;
   dataLayer();
+  const gtagPrimaryId = GA_ID || GOOGLE_ADS_ID;
+  if (gtagPrimaryId) {
+    ensureGtagBootstrap();
+    loadGtagJs(gtagPrimaryId);
+  }
   initGa();
+  initGoogleAds();
   initMeta();
 }
 
@@ -66,12 +98,6 @@ export function trackSignupClick(placement) {
       method: 'landing',
       placement: place,
     });
-    if (GA_ID) {
-      window.gtag('event', 'conversion', {
-        send_to: GA_ID,
-        event_label: place,
-      });
-    }
   }
   if (typeof window.fbq === 'function') {
     window.fbq('track', 'Lead', { content_name: place, content_category: 'signup' });
