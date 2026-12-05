@@ -72,7 +72,7 @@ const shared = {
     ja: '仕組みを見る',
   },
   heroCtaNote: {
-    'pt-BR': 'A partir de R$ 97 por mês · O robô opera na sua máquina',
+    'pt-BR': 'Você descreve a ideia. A IA monta a regra.',
     en: 'From R$ 97 a month · The robot trades on your machine',
     es: 'Desde R$ 97 al mes · El robot opera en tu máquina',
     fr: 'À partir de 97 R$ par mois · Le robot opère sur votre machine',
