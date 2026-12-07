@@ -58,12 +58,37 @@ const extraKeys = {
     de: '6 fertige Bots — nur mit aktivem Paper-Plan.',
     ja: '6体の完成ボット — paperプラン契約者のみ。',
   },
+  how1Body: {
+    'pt-BR': 'Nome, e-mail e senha. Confirme o código que enviamos por e-mail. O desk abre na hora.',
+    en: 'Name, email, and password. Confirm the email code. The desk opens right away.',
+    es: 'Nombre, correo y contraseña. Confirma el código por correo. El desk abre al instante.',
+    'es-MX': 'Nombre, correo y contraseña. Confirma el código por correo. El desk abre al instante.',
+    fr: 'Nom, e-mail et mot de passe. Confirmez le code reçu par e-mail. Le desk s’ouvre tout de suite.',
+    de: 'Name, E-Mail und Passwort. E-Mail-Code bestätigen. Der Desk öffnet sofort.',
+    ja: '名前、メール、パスワード。メールの確認コード後すぐデスクが開きます。',
+  },
+  ctaMicro: {
+    'pt-BR': 'Sem cartão · 24 horas grátis após confirmar o e-mail',
+    en: 'No card · 24 hours free after email confirmation',
+    es: 'Sin tarjeta · 24 h gratis tras confirmar el correo',
+    'es-MX': 'Sin tarjeta · 24 h gratis tras confirmar el correo',
+    fr: 'Sans carte · 24 h gratuites après confirmation de l’e-mail',
+    de: 'Keine Karte · 24 h gratis nach E-Mail-Bestätigung',
+    ja: 'カード不要 · メール確認後24時間無料',
+  },
 };
 
 function packLocale(localeId) {
   const out = {};
   for (const [key, byLocale] of Object.entries(keys)) {
-    out[key] = byLocale[localeId];
+    if (localeId === 'es-MX') {
+      const mx = byLocale['es-MX'];
+      const en = byLocale.en;
+      const es = byLocale.es;
+      out[key] = mx && mx !== en ? mx : (es || mx || en);
+    } else {
+      out[key] = byLocale[localeId];
+    }
   }
   for (const [key, byLocale] of Object.entries(extraKeys)) {
     out[key] = byLocale[localeId];

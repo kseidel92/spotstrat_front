@@ -83,6 +83,10 @@
   border-radius: 6px;
 }
 
+.item:not([open]) > p {
+  display: none;
+}
+
 .item p {
   margin: 0 0 16px;
   max-width: 68ch;

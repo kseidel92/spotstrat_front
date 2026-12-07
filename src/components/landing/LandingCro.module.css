@@ -11,6 +11,8 @@
   background: #e8f5e9;
   color: #052e16;
   border-bottom: 1px solid rgba(34, 197, 94, 0.35);
+  position: relative;
+  z-index: 50;
 }
 
 :global([data-theme='dark']) .trialRibbon {
