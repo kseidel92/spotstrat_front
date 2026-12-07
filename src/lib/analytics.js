@@ -1,4 +1,10 @@
+import posthog from 'posthog-js';
+
 const GA_ID = String(import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim();
+const POSTHOG_KEY = String(import.meta.env.VITE_POSTHOG_KEY || '').trim();
+const POSTHOG_HOST = String(
+  import.meta.env.VITE_POSTHOG_HOST || 'https://us.i.posthog.com',
+).trim();
 const META_ID = String(import.meta.env.VITE_META_PIXEL_ID || '').trim();
 /** Google Ads tag + conversão "Visualização de página" (conta 2122461543). */
 const GOOGLE_ADS_ID = String(
@@ -71,6 +77,16 @@ function initMeta() {
   loadScript('https://connect.facebook.net/en_US/fbevents.js');
 }
 
+function initPosthog() {
+  if (!POSTHOG_KEY) return;
+  posthog.init(POSTHOG_KEY, {
+    api_host: POSTHOG_HOST,
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true,
+  });
+}
+
 export function initAnalytics() {
   if (typeof window === 'undefined') return;
   dataLayer();
@@ -82,6 +98,7 @@ export function initAnalytics() {
   initGa();
   initGoogleAds();
   initMeta();
+  initPosthog();
 }
 
 export function trackSignupClick(placement) {
@@ -102,5 +119,8 @@ export function trackSignupClick(placement) {
   if (typeof window.fbq === 'function') {
     window.fbq('track', 'Lead', { content_name: place, content_category: 'signup' });
     window.fbq('trackCustom', 'SignupClick', { placement: place });
+  }
+  if (POSTHOG_KEY) {
+    posthog.capture('signup_click', { placement: place });
   }
 }

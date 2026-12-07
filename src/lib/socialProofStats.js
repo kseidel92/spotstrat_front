@@ -14,8 +14,8 @@ const MILESTONES = [
 export function getRawSocialProofCounts(at = Date.now()) {
   const ticks = Math.max(0, Math.floor((at - LAUNCH_AT) / TICK_MS));
   return {
-    accounts: BASE_ACCOUNTS + Math.floor(ticks / 4),
-    strategies: BASE_STRATEGIES + Math.floor(ticks / 2),
+    accounts: BASE_ACCOUNTS + Math.floor(ticks / 8),
+    strategies: BASE_STRATEGIES + Math.floor(ticks / 4),
   };
 }
 

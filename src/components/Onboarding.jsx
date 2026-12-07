@@ -23,6 +23,8 @@ export default function Onboarding() {
   const navigate = useNavigate();
   const { data: me } = useMeQuery();
   const userId = me?.user?.id;
+  const desk = me?.user?.desk;
+  const canClaimChest = desk === 'paper' || desk === 'pro';
   const [mode, setMode] = useState(null);
   const [prompt, setPrompt] = useState('');
   const [err, setErr] = useState('');
@@ -74,10 +76,12 @@ export default function Onboarding() {
 
         {!mode && (
           <div className={styles.choices}>
-            <button type="button" className={styles.choice} onClick={() => setMode('ready')} disabled={busy}>
-              <strong>{t('onboardingReady')}</strong>
-              <span>{t('onboardingReadyB')}</span>
-            </button>
+            {canClaimChest && (
+              <button type="button" className={styles.choice} onClick={() => setMode('ready')} disabled={busy}>
+                <strong>{t('onboardingReady')}</strong>
+                <span>{t('onboardingReadyB')}</span>
+              </button>
+            )}
             <button type="button" className={styles.choice} onClick={() => setMode('ai')} disabled={busy}>
               <strong>{t('onboardingAi')}</strong>
               <span>{t('onboardingAiB')}</span>

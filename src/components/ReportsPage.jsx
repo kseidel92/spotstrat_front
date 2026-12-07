@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
-import { useDeskQuery, usePauseMutation, useResumeMutation, useResetMutation, useRemoveMutation } from '../store';
+import { useDeskQuery, useMeQuery, usePauseMutation, useResumeMutation, useResetMutation, useRemoveMutation } from '../store';
 import { useConfirm } from '../confirm';
 import StrategyHelpBalloon from './StrategyHelpBalloon';
 import PresetGift from './PresetGift';
@@ -108,6 +108,7 @@ export default function ReportsPage() {
   const loc = useLocation();
   const nav = useNavigate();
   const live = useSelector((s) => s.desk);
+  const { data: meData } = useMeQuery();
   const { data, isLoading, isFetching, isError, refetch } = useDeskQuery(undefined, { pollingInterval: 5000 });
   const strategies = live.strategies.length ? live.strategies : (data?.strategies || []);
   const waiting = !strategies.length && (isLoading || (isFetching && !data)) && !isError;
@@ -186,7 +187,8 @@ export default function ReportsPage() {
       : '…';
 
   const hasPresets = strategies.some((s) => s.type === 'preset');
-  const giftAvailable = !hasPresets && !waiting && !isError;
+  const paidDesk = meData?.user?.desk === 'paper' || meData?.user?.desk === 'pro';
+  const giftAvailable = paidDesk && !hasPresets && !waiting && !isError;
 
   return (
     <div className={`wrap ${css.page}`}>

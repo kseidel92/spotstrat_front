@@ -2,6 +2,7 @@ import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import { testimonialsByLocale } from './i18n/testimonialsCopy.js';
 import { landingByLocale } from './i18n/landingCopy.js';
+import { landingTrialV3ByLocale } from './i18n/landingTrialV3.js';
 import { ADS_COMPLIANCE_MODE } from './config/adsCompliance.js';
 import { adsOverrides } from './i18n/adsComplianceOverrides.js';
 
@@ -3910,13 +3911,13 @@ const ja = {
   agree: '口座を作ると、{terms}と{privacy}に同意したことになります。',
 };
 
-Object.assign(ptBR, testimonialsByLocale['pt-BR'], landingByLocale['pt-BR']);
-Object.assign(en, testimonialsByLocale.en, landingByLocale.en);
-Object.assign(es, testimonialsByLocale.es, landingByLocale.es);
-Object.assign(esMX, landingByLocale.es);
-Object.assign(fr, testimonialsByLocale.fr, landingByLocale.fr);
-Object.assign(de, testimonialsByLocale.de, landingByLocale.de);
-Object.assign(ja, testimonialsByLocale.ja, landingByLocale.ja);
+Object.assign(ptBR, testimonialsByLocale['pt-BR'], landingByLocale['pt-BR'], landingTrialV3ByLocale['pt-BR']);
+Object.assign(en, testimonialsByLocale.en, landingByLocale.en, landingTrialV3ByLocale.en);
+Object.assign(es, testimonialsByLocale.es, landingByLocale.es, landingTrialV3ByLocale.es);
+Object.assign(esMX, landingByLocale.es, landingTrialV3ByLocale['es-MX']);
+Object.assign(fr, testimonialsByLocale.fr, landingByLocale.fr, landingTrialV3ByLocale.fr);
+Object.assign(de, testimonialsByLocale.de, landingByLocale.de, landingTrialV3ByLocale.de);
+Object.assign(ja, testimonialsByLocale.ja, landingByLocale.ja, landingTrialV3ByLocale.ja);
 
 if (ADS_COMPLIANCE_MODE) {
   const packs = { 'pt-BR': ptBR, en, es, 'es-MX': esMX, fr, de, ja };

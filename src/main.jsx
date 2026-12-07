@@ -24,10 +24,12 @@ import auth from './components/AuthScreen.module.css';
 import authPanel from './components/img_3.jpg';
 import Hero from './components/Hero';
 import { presetLabel } from './presetNames';
-import LandingJourney from './components/LandingJourney';
-import ReadyStrategies from './components/ReadyStrategies';
-import GiftPromo from './components/GiftPromo';
-import ForWho from './components/ForWho';
+import TrialRibbon from './components/landing/TrialRibbon';
+import AdVideoSection from './components/landing/AdVideoSection';
+import TrialBenefits from './components/landing/TrialBenefits';
+import HowItWorks from './components/landing/HowItWorks';
+import PlanGiftBanner from './components/PlanGiftBanner';
+import ExpiredUpgradePanel from './components/ExpiredUpgradePanel';
 import RegisterCta from './components/RegisterCta';
 import { initAnalytics, trackSignupClick } from './lib/analytics';
 import ThemeToggle from './components/ThemeToggle';
@@ -163,13 +165,13 @@ function MarketTop() {
       </button>
       <nav id="market-nav" className={`menu market-menu ${menuOpen ? 'is-open' : ''}`}>
         {navSection('como', t('howNav'))}
-        {navSection('estrategias', t('navStrategies'))}
         {navSection('depoimentos', t('navTestimonials'))}
         {navSection('seguranca', t('navSecurity'))}
         {navSection('faq', t('navFaq'))}
         <Link to={wikiTo} aria-current={pathActive(pathname, wikiTo) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navWiki')}</Link>
         <Link to={pricesTo} aria-current={pathActive(pathname, pricesTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('navPrice')}</Link>
         <Link to={loginTo} aria-current={pathActive(pathname, loginTo, { end: true }) ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{t('enter')}</Link>
+        <Link className="solid" to={`/${lng}/register`} onClick={() => { setMenuOpen(false); trackSignupClick('header'); }}>{t('ctaHeader')}</Link>
         <div className="menu-lang">
           <Flags />
         </div>
@@ -423,6 +425,7 @@ function ShieldNote() {
             <li><strong>{t('liveKeyT')}</strong>{t('liveKey')}</li>
           </ul>
           <p className="shield-line">{t('shieldLine')}</p>
+          <p className="shield-line">{t('shieldTrialLine')}</p>
         </div>
       </div>
     </section>
@@ -643,34 +646,37 @@ function Landing() {
   return (
     <div className="landing landing-v2">
       <MarketTop />
+      <TrialRibbon />
       <Hero />
+      <AdVideoSection />
       <ComplianceNotice />
-      <GiftPromo />
-      <LandingJourney />
-      <ReadyStrategies />
+      <TrialBenefits />
+      <HowItWorks />
       <section className="proof-band">
         <UserTestimonials />
       </section>
       <ShieldNote />
-      <ForWho />
-      <LandingCreateHub />
+      <p className="landing-upgrade-teaser">
+        <Link to={`/${lng}/precos`}>{t('upgradeTeaser')}</Link>
+      </p>
       <Faq band />
       <section className="trial-band">
         <div>
-          <h2>{t('trialT')}</h2>
-          <p className="lede">{t('trialB')}</p>
-          <RegisterCta placement="final" className="solid free" label={t('finalCta')} />
+          <h2>{t('finalTitle')}</h2>
+          <p className="lede">{t('finalBody')}</p>
+          <p className="mono dim">{t('finalMicro')}</p>
+          <RegisterCta placement="final" className="solid free" label={t('ctaFinal')} />
         </div>
       </section>
       <Link
         className="landing-sticky-cta solid free"
         to={`/${lng}/register`}
-        aria-label={t('finalCta')}
+        aria-label={t('ctaSticky')}
         data-cta="signup"
         data-cta-placement="sticky"
         onClick={() => trackSignupClick('sticky')}
       >
-        {t('finalCta')}
+        {t('ctaSticky')}
       </Link>
       <SiteFooter />
     </div>
@@ -863,6 +869,7 @@ function Register() {
     <AuthScreen social>
       <form className={auth.form} onSubmit={submit}>
         <h1 className={auth.title}>{t('registerT')}</h1>
+        <p className={auth.lead}>{t('registerSub')}</p>
         {err && <div className={auth.banner} role="alert">{err}</div>}
         <div className={auth.field}>
           <label htmlFor="reg-name">{t('name')}</label>
@@ -1538,11 +1545,7 @@ function DeskGateOutlet() {
   if (!deskAllowed(user)) {
     return (
       <div className="wrap">
-        <section className="panel">
-          <h1>{t('expired')}</h1>
-          <p>{t('payOff')}</p>
-          <Link className="solid" to={`/${lng}/app/account`}>{t('choosePlan')}</Link>
-        </section>
+        <ExpiredUpgradePanel />
       </div>
     );
   }
@@ -2376,9 +2379,10 @@ function PlanRequiredDialog({ open, onClose }) {
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="plan-need-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="5" y="11" width="14" height="9" rx="2" />
-            <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="8" width="18" height="13" rx="2" />
+            <path d="M12 8V21M3 12h18" />
+            <path d="M12 8c-3-3.5-6-4.5-8-3 2 1.5 6 3 8 3s6-1.5 8-3c-2-1.5-5-.5-8 3Z" fill="currentColor" opacity="0.2" />
           </svg>
         </div>
         <h2 id="plan-need-title">{t('planNeedTitle')}</h2>
@@ -2556,6 +2560,15 @@ function DeskHome() {
     { id: 'prompt', badge: 'adv', title: t('hubPathPromptT'), body: t('hubPathPromptB') },
   ];
   const hubHintKey = path === 'steps' ? 'hubHintSteps' : path === 'prompt' ? 'hubHintPrompt' : 'hubHint';
+
+  if (planLocked && phase === 'hub') {
+    return (
+      <div className="wrap">
+        <ExpiredUpgradePanel />
+        <PlanRequiredDialog open={planOpen} onClose={() => setPlanOpen(false)} />
+      </div>
+    );
+  }
 
   if (phase === 'hub') {
     return (
@@ -2876,7 +2889,9 @@ function PlanPicker({ showBody = true, startPath = 'checkout' }) {
     { months: 12, off: 2 / 12, paper: { total: 970, monthly: 80.83 }, pro: { total: 1209.51, monthly: 100.79 } },
   ];
   return (
-    <div className="plan-board single">
+    <div className="plan-board-wrap">
+      <PlanGiftBanner />
+      <div className="plan-board single">
       {['paper'].map((tier) => (
         <article key={tier} className={tier}>
           <h3>{t('planPaper')}</h3>
@@ -2909,6 +2924,7 @@ function PlanPicker({ showBody = true, startPath = 'checkout' }) {
           })}
         </article>
       ))}
+      </div>
     </div>
   );
 }

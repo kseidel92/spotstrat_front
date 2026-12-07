@@ -1122,6 +1122,23 @@ header.topbar.market-top:has(.market-menu.is-open) {
   letter-spacing: -0.03em;
 }
 
+.landing-upgrade-teaser {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 8px max(var(--gutter), calc((100% - var(--page)) / 2)) 24px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.landing-upgrade-teaser a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.plan-board-wrap {
+  width: 100%;
+}
+
 .landing-sticky-cta {
   display: none;
   position: fixed;
